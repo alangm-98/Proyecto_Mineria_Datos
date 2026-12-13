@@ -1,8 +1,8 @@
-"""Pagos Lumen · E2 · Punto de entrada único del pipeline.
+"""Pagos Lumen · Punto de entrada único del pipeline.
 
-Lleva los datos de lumen_staging al DW poblado, en pasos separados y
-nombrados. Cada paso es idempotente: correr el pipeline dos veces da el
-mismo resultado.
+Lleva los datos de lumen_staging al DW poblado y de ahí a las reglas de
+asociación y la clasificación, en pasos separados y nombrados. Cada paso
+es idempotente: correr el pipeline dos veces da el mismo resultado.
 
 Uso (desde la carpeta pipeline/):
     uv run python run_pipeline.py                   # todos los pasos
@@ -39,6 +39,8 @@ PASOS = [
     "antes_despues",
     "carga",
     "datamart",
+    "reglas",
+    "modelado",
 ]
 IMPLEMENTADOS: dict = {  # nombre del paso -> función(client, cfg, log)
     "ingesta": ingesta,
@@ -54,7 +56,9 @@ IMPLEMENTADOS: dict = {  # nombre del paso -> función(client, cfg, log)
 
 def main() -> int:
     nombres = PASOS
-    ap = argparse.ArgumentParser(description="Pipeline de E2: staging -> DW")
+    ap = argparse.ArgumentParser(
+        description="Pipeline: staging -> DW -> reglas y modelado"
+    )
     ap.add_argument("--config", default="config.yaml")
     ap.add_argument("--desde", choices=nombres, default=nombres[0])
     ap.add_argument("--hasta", choices=nombres, default=nombres[-1])

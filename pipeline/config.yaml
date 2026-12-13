@@ -1,5 +1,5 @@
 # =====================================================================
-# Pagos Lumen · E2 · Configuración del pipeline
+# Pagos Lumen - Configuración del pipeline
 #
 # Todos los parámetros del pipeline viven aquí: nombres de proyecto,
 # datasets y tablas, supuestos, semilla y umbrales. El código no tiene
@@ -178,6 +178,23 @@ medidas_tecnicas:
   aciertos_sobre_azar_piso: 1.0 # y además mayor que la regla «mayor importe» (0.85)
   aciertos_sobre_azar_regla: 0.85
   aciertos_sobre_azar_meta: 2.0 # provisional
+
+# Reglas de asociación: src/reglas.py (paso reglas).
+# Transacción = una compra de analitico_limpio; ítem = atributo=valor discretizado.
+reglas:
+  algoritmo: fpgrowth # mlxtend
+  particion_minado: entrenamiento # las reglas se minan solo con entrenamiento
+  particion_estabilidad: validacion # soporte, confianza y lift se recalculan aquí para ver si se sostienen
+  # pendiente: ítems, cortes y combinaciones de soporte y confianza (se fijan con el paso reglas)
+
+# Clasificación: src/modelado.py (paso modelado).
+modelado:
+  particion_ajuste: entrenamiento # todo lo que aprende de los datos se ajusta solo aquí
+  particion_seleccion: validacion # comparación de modelos, hiperparámetros y umbral
+  particion_evaluacion: prueba # se usa una sola vez, con el modelo ya elegido
+  bloque_validacion_dias: 6 # bloques contiguos de la validación para la media ± desviación estándar
+  ordenes: [probabilidad, perdida_esperada] # criterios para ordenar el tramo diario (tramo_revisado)
+  # pendiente: modelos, rejilla de hiperparámetros y salidas (se fijan con el paso modelado)
 
 # Análisis exploratorio: eda/run_eda.py. No es un paso del pipeline.
 eda:
