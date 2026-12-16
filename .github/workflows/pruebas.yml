@@ -1,0 +1,30 @@
+# Pruebas del pipeline en cada pull request hacia main y en cada cambio de main.
+# No usan BigQuery ni credenciales: generan sus propios datos.
+name: pruebas
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Instalar uv (misma versión que el equipo)
+        run: pipx install uv==0.13.15
+
+      - name: Crear el entorno (Python 3.13.18 y versiones de uv.lock)
+        run: uv sync --frozen
+
+      - name: Correr las pruebas
+        run: uv run pytest -v

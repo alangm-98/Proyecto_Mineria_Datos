@@ -15,7 +15,8 @@ def rangos(cfg: dict) -> list[tuple[str, int, int]]:
     """Rangos (nombre, día inicial, día final) en orden de tiempo.
 
     Valida que estén los tres conjuntos, que empiecen en el día 1, que sean contiguos
-    (sin hueco ni traslape) y que vayan en el orden entrenamiento, validación, prueba.
+    (sin hueco ni traslape), que vayan en el orden entrenamiento, validación, prueba y que
+    terminen en el último día de la fuente (`esperado.ieee_dias_relativos`).
     """
     part = cfg["particion"]
     assert set(part) == set(ORDEN), (
@@ -32,6 +33,8 @@ def rangos(cfg: dict) -> list[tuple[str, int, int]]:
         assert i <= f, f"El rango de {n} está invertido: {i} > {f}"
     for (_, _, fin), (n, ini, _) in zip(bloques, bloques[1:]):
         assert ini == fin + 1, f"Hueco o traslape antes de {n}"
+    dias = int(cfg["esperado"]["ieee_dias_relativos"])
+    assert bloques[-1][2] == dias, f"La partición debe terminar en el día {dias}"
     return bloques
 
 

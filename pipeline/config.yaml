@@ -52,6 +52,7 @@ esperado:
   ieee_transaccion_filas: 590540
   ieee_identidad_filas: 144233
   ieee_fraudes: 20663
+  ieee_dias_relativos: 182 # días 1 a 182 con DIV(TransactionDT, 86400), medidos sobre la fuente completa
 
 # Solo para cargar staging en un proyecto propio (bootstrap/cargar_staging.py).
 bootstrap:

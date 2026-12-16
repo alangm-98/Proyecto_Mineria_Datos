@@ -19,6 +19,7 @@ import pandas as pd
 from .bq import ejecutar, leer_sql
 from .calidad import DERIVADAS, _guardar
 from .config import RAIZ, tabla
+from .particion import rangos
 
 AGREGADAS = ("particion", "log_importe", "posible_duplicado", "importe_atipico")
 
@@ -38,16 +39,10 @@ def _literal(texto: str) -> str:
 
 
 def _particion(cfg: dict) -> str:
-    """CASE de la partición temporal; valida que los bloques sean contiguos desde el día 1."""
-    bloques = sorted(cfg["particion"].items(), key=lambda kv: kv[1][0])
-    assert bloques[0][1][0] == 1, "La partición debe empezar en el día 1"
-    for (_, (_, fin)), (nombre, (ini, _)) in zip(bloques, bloques[1:]):
-        assert ini == fin + 1, (
-            f"La partición tiene un hueco o se encima antes de {nombre}"
-        )
+    """CASE de la partición temporal. Los rangos y su validación vienen de particion.rangos()."""
     casos = "\n".join(
         f"      WHEN c.dia_relativo BETWEEN {ini} AND {fin} THEN '{nombre}'"
-        for nombre, (ini, fin) in bloques
+        for nombre, ini, fin in rangos(cfg)
     )
     return f"CASE\n{casos}\n    END"
 
