@@ -1,0 +1,22 @@
+{
+  "transacciones_entrenamiento": 414542,
+  "transacciones_validacion": 83571,
+  "items_distintos": 26,
+  "prevalencia_entrenamiento": 0.035219591742211884,
+  "prevalencia_validacion": 0.03410273898840507,
+  "cortes_importe_usd": {
+    "atipico_bajo": 8.650533671105373,
+    "q1": 42.95000000000001,
+    "q3": 125.00000000000004,
+    "atipico_alto": 620.6264496643453
+  },
+  "soporte_elegido": 0.0005,
+  "confianza_elegida": 0.07,
+  "filtros": {
+    "reglas": 28049,
+    "concluyen_fraude": 340,
+    "antecedente_suficiente": 327,
+    "no_redundantes": 49
+  },
+  "reglas_estables_en_validacion": 10
+}

@@ -26,6 +26,7 @@ from src.limpieza import limpieza
 from src.muestreo import muestreo
 from src.reduccion import reduccion
 from src.registro import iniciar_registro
+from src.reglas import reglas
 from src.verificacion import verificar_entorno
 
 # Orden de los pasos. Un paso que todavía no está implementado se omite y
@@ -51,6 +52,7 @@ IMPLEMENTADOS: dict = {  # nombre del paso -> función(client, cfg, log)
     "antes_despues": antes_despues,
     "carga": carga,
     "datamart": datamart,
+    "reglas": reglas,
 }
 
 
