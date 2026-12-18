@@ -1,0 +1,27 @@
+item,compras
+fraude=no,399942
+correo=gratuito,322770
+dispositivo=sin identidad,304442
+tarjeta=débito,304108
+producto=W,298873
+importe=medio,207411
+hora=noche,176944
+hora=tarde,117195
+tarjeta=crédito,109564
+hora=madrugada,103818
+importe=bajo,100374
+importe=alto,92667
+dispositivo=escritorio,66059
+correo=sin dato,64464
+producto=C,50136
+dispositivo=móvil,41519
+producto=R,30185
+producto=H,28134
+correo=no gratuito,27308
+hora=mañana,16585
+fraude=sí,14600
+importe=atípico alto,10743
+producto=S,7214
+importe=atípico bajo,3347
+dispositivo=no informado,2522
+tarjeta=otra o desconocida,870

@@ -181,12 +181,29 @@ medidas_tecnicas:
   aciertos_sobre_azar_meta: 2.0 # provisional
 
 # Reglas de asociación: src/reglas.py (paso reglas).
-# Transacción = una compra de analitico_limpio; ítem = atributo=valor discretizado.
+# Transacción = una compra del DW (hechos_transaccion); ítem = atributo=valor discretizado.
 reglas:
   algoritmo: fpgrowth # mlxtend
   particion_minado: entrenamiento # las reglas se minan solo con entrenamiento
   particion_estabilidad: validacion # soporte, confianza y lift se recalculan aquí para ver si se sostienen
-  # pendiente: ítems, cortes y combinaciones de soporte y confianza (se fijan con el paso reglas)
+  # Ítems: producto, tarjeta, dispositivo y correo (dimensiones del DW), importe en 5 tramos con
+  # los cortes de la limpieza (limpieza.iqr_k), franja horaria y fraude.
+  franjas_horarias: # hora del día de la fuente; su referencia no se publica
+    madrugada: [0, 5]
+    mañana: [6, 11]
+    tarde: [12, 17]
+    noche: [18, 23]
+  # Sensibilidad: soporte mínimo de la regla (compras con antecedente y consecuente) x confianza mínima
+  soportes: [0.005, 0.002, 0.001, 0.0005]
+  confianzas: [0.05, 0.07, 0.10]
+  soporte_elegido: 0.0005 # al menos ~207 compras fraudulentas del entrenamiento por regla
+  confianza_elegida: 0.07 # 2 x tasa de fraude del entrenamiento (3.52 %), redondeado: lift de 2 o más
+  min_antecedente: 1000 # compras de entrenamiento con el antecedente (mismo piso que los segmentos de P1)
+  mejora_minima: 0.10 # una regla se conserva si su confianza supera en 10 % a la de cada regla con antecedente más corto
+  max_caida_lift: 0.5 # en validación se marca la regla que pierde más de la mitad de su lift
+  top: 10
+  salidas: salidas/reglas # relativa a pipeline/
+  figuras: ../entregas/E3_entrega_final/img/modelado
 
 # Clasificación: src/modelado.py (paso modelado).
 modelado:
