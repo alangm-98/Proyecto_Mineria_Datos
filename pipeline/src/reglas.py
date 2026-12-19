@@ -539,6 +539,9 @@ def guardar(res: dict, cfg: dict, log) -> None:
         cfg,
         log,
     )
+    from .tablas import reglas_md
+
+    reglas_md(cfg, log)
 
 
 def reglas(client, cfg: dict, log) -> None:
