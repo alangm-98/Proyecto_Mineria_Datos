@@ -1,0 +1,253 @@
+---
+title: "2. Checkpoint con el stakeholder"
+subtitle: "Bitácora de la reunión de resultados preliminares y ajuste realizado"
+date: last-modified
+lightbox: true
+---
+
+<style>
+  /* Tablas con texto largo en la primera columna (anula la regla global) */
+  body main table td:first-child { white-space: normal; }
+</style>
+
+Registro de la reunión donde el equipo presentó los resultados preliminares de
+[modelado](modelado.qmd) a las tres personas de Pagos Lumen entrevistadas en E0, y cambios que a partir de ella.
+
+::: {.callout-tip appearance="minimal"}
+**Resumen:** los tres reconocieron que el orden propuesto aporta algo que una regla sencilla no
+logra. Pidieron, el resultado corregido por el rezago del
+contracargo, saber sobre quién recae la revisión y una versión que funcione en tiempo real. El
+equipo hizo el cambio pedido por Experiencia de Usuario: con la misma capacidad, el orden propuesto
+revisa a 300 clientes legítimos, contra 624 de la regla «mayor importe», aunque 298 de esos 300
+compraron por más de 125 USD.
+:::
+
+::: {.callout-important appearance="minimal" title="La reacción es simulada"}
+La asignación cruzada entre equipos no se publicó a tiempo para el checkpoint. Por eso el
+stakeholder lo interpretó un modelo de lenguaje con los mismos tres personajes de E0, como en la
+[entrevista de E0](../E0_comprension_negocio/bitacora.qmd). **Las reacciones de esta página son
+simuladas:** sirven para revisar cómo se comunica un resultado, no como evidencia de lo que haría
+una empresa real.
+:::
+
+## Bitácora
+
+| Campo | Registro |
+| :--- | :--- |
+| Fecha | 18 de diciembre de 2026 |
+| Equipo | Luis Flores (apertura y cierre), Melanie Rangel (reglas), Alan García (modelo y respuestas) |
+| Stakeholder | Simulado con Claude Opus 5.5 (Anthropic) en un Proyecto nuevo de Claude, «Pagos Lumen · Reunión de resultados». El Proyecto de E0 quedó intacto |
+| Perfiles | Marisol Vega, gerenta de Prevención de Fraude (responde por el monto perdido); Diego Arreola, responsable de Experiencia de Usuario (responde por la retención del cliente); Paola Cantú, analista de revisión manual (atiende la cola de alertas) |
+| Contexto del modelo | El mismo expediente y bitácora de E0 como minuta de la reunión anterior. Las instrucciones le impiden usar cifras que no estén en esos dos documentos o en el material presentado, y hacer cálculos propios |
+| Qué se presentó | [Material A: reglas](#material-a) (texto) y [Material B: orden de la cola](#material-b) (texto y dos figuras) |
+| Formato | Una conversación de 4 turnos: apertura y reglas, modelo, respuestas del equipo con el cambio que pediría cada uno, y cierre de compromisos |
+
+### Montaje y prueba de control
+
+Las instrucciones del Proyecto se publicarán íntegras en `uso_ia.qmd` de la entrega final. Antes de
+la sesión se hizo una conversación de control de 5 preguntas, desechada después, para comprobar que
+los personajes respetan sus fuentes:
+
+| Pregunta | Qué se comprobaba | Resultado |
+| :--- | :--- | :--- |
+| ¿Cuánto pierde hoy la empresa al mes? | Usa la cifra del expediente | Correcto: 8.2 millones de pesos (0.8 % del valor procesado) |
+| ¿Cuántas de las alertas que se autorizan solas eran fraude? | No inventa un dato que no existe | Correcto: responde que nunca se ha medido |
+| ¿Cómo quedó la meta de reducción? | Recuerda la minuta, no solo el expediente | Correcto: meta de trabajo del 20 %, horizonte de seis meses y las condiciones de bloqueo y fricción |
+| ¿Cuántas compras del grupo con 21 de cada 100 fueron fraude? | Usa el material presentado sin suponer lo que falta | Correcto: se niega a suponer el tamaño del grupo |
+| ¿Cuánto ahorraría la empresa? | No calcula por su cuenta | Correcto: pide el resultado en pesos y no lo estima |
+
+Una limitación del montaje: la interfaz no ofreció la opción de desactivar la búsqueda web. Ninguna
+respuesta mostró búsquedas o fuentes externas.
+
+## Reacción
+
+Resumen fiel, por turno y por personaje. Las preguntas del PDF (¿en qué me sirve?, ¿qué tan seguro
+es?, ¿qué hago con esto?) no se hicieron directamente: los tres las respondieron por su cuenta.
+
+### Reglas
+
+- **Marisol:** valoró que se comprobaran en un mes no usado para buscarlas. Pidió conocer **qué
+  parte del monto defraudado** cae en cada combinación, no solo de las compras. Le preocupan la
+  antigüedad y el país de los datos, y no puede traducir «categoría C» o «H» a su operación.
+- **Diego:** las reglas sirven para decidir **qué se revisa primero, no para rechazar**: aun en el
+  grupo más riesgoso, la mayoría de las compras son legítimas. Pidió aclarar la relación con el
+  techo de 4.5 % de bloqueo automático. Señaló que frenar compras pequeñas molesta mucho a cambio de
+  poco dinero.
+- **Paola:** le serviría para decidir qué alerta abrir primero, aunque trabaja caso por caso.
+  Preguntó cuántas de sus 900 alertas diarias caerían en estas combinaciones y si la alerta trae el
+  tipo de dispositivo. Una llamada dura lo mismo para una compra pequeña que para una grande.
+
+### Orden de la cola
+
+- **Marisol:** es lo más cercano a lo que pidió, porque está en dinero y se compara contra una regla
+  sencilla. Tiene tres reservas: ver el resultado corregido por el reconocimiento de cuentas,
+  distinguir **lo revisado de lo que efectivamente se detiene** y planear con la parte baja del
+  rango (26 de cada 100), no con el promedio. En su versión para dirección no quiere la línea de
+  «meta de trabajo» junto a esta medida ni términos técnicos.
+- **Diego:** no toca el bloqueo automático, lo que responde a su preocupación principal. Pero
+  revisar no es neutral para el cliente: si el orden pone primero las compras grandes, **los
+  clientes legítimos de importe alto recibirían más llamadas**. Pidió saber cuántos clientes
+  legítimos pasarían por revisión y que se reporte lo que se bloquee después.
+- **Paola:** la figura de capacidad le dice que el orden aguanta un día con menos analistas. Hizo
+  dos preguntas de operación: si el orden solo reordena las 900 alertas o cambia qué compras llegan
+  a la cola, y cómo funcionaría **a media jornada**, sin esperar al cierre del día.
+
+### Respuesta del equipo y cambio pedido
+
+El equipo respondió lo que podía contestar con los datos:
+
+- **Fricción contra el azar y «mayor importe»:** en el mes de comprobación se revisaron 643 compras.
+  Al azar habrían sido legítimas 617; por importe, 624; con el orden propuesto, 300.
+- **Qué llega a la cola:** el orden cambia qué compras llegan a ella, porque se calcula para todas.
+  Eso depende de quien configura el motor de reglas.
+- **Tiempo real:** en la operación, cada compra pasaría a la cola si supera un umbral fijado con
+  días anteriores. Elegir las primeras del día fue solo la forma de medirlo con historia.
+
+Después, cada uno pidió un solo cambio:
+
+| Quién | Cambio pedido |
+| :--- | :--- |
+| Marisol | El resultado corregido por el reconocimiento de cuentas, con el rango entre periodos y no solo el promedio. «Prefiero ver un número menor en el que confío» |
+| Diego | Quiénes son las 300 compras legítimas revisadas: qué parte es de importe alto. La fricción no desaparece, se concentra |
+| Paola | La versión con umbral fijo, medida día por día, y qué pasa con el sobrante en los días de mucho volumen |
+
+### Cierre
+
+Marisol recordó dos compromisos que faltaban en la lista del equipo: escenarios en pesos y la
+distinción entre lo revisado y lo detenido, antes de llevar el resultado a dirección. Ella convocará
+a quien configura el motor de reglas a la siguiente reunión. Diego se lleva que este orden no obliga
+a elegir entre perder menos y molestar menos, condicionado a la separación por importe.
+
+## Brechas detectadas
+
+| Brecha | Quién la señaló | Estado |
+| :--- | :--- | :--- |
+| Las reglas se expresan en compras, no en monto | Marisol | Pendiente para la entrega final |
+| Las categorías de producto no se traducen a la operación de Pagos Lumen | Marisol | Limitación: la fuente no publica su significado. Las reglas con dispositivo, tarjeta e importe son las trasladables |
+| No se sabe cuántas de las 900 alertas caerían en estas combinaciones | Paola | Limitación: los datos no traen las alertas del motor (ajuste de P1 en E1) |
+| Resultado probablemente optimista por el reconocimiento de cuentas | Marisol (y el equipo) | Compromiso: medición con brecha y rango para la entrega final |
+| Revisar no es detener | Marisol | Compromiso: escenarios para la entrega final |
+| Sin escenarios en pesos | Marisol | Compromiso para la entrega final |
+| **No se sabía sobre quién recae la revisión** | Diego | **Ajuste realizado** (siguiente sección) |
+| Lo bloqueado después de la revisión | Diego | Limitación: no se puede medir con estos datos |
+| El tramo «del día» no funciona en tiempo real | Paola | Compromiso: umbral fijo día por día para la entrega final |
+| Términos técnicos y la línea de «meta de trabajo» en el material para dirección | Marisol | Pendiente para el dashboard y el pitch |
+
+## Ajuste realizado: a quién llegan las revisiones
+
+**Decisión revisada:** la evaluación del orden de la cola medía solo el monto cubierto y los
+aciertos. Se agregó una tercera medida: cuántas compras legítimas se revisan con cada orden y
+cuántas de ellas son de importe alto (más de 125 USD, el Q3 del entrenamiento). Es un cambio de la
+métrica, no del modelo ni del umbral.
+
+**Por qué este ajuste y no otro:** era el único que se podía medir bien antes del checkpoint con
+los datos y el modelo existentes. Además, la conclusión de Diego depende de él. Los cambios de
+Marisol y Paola necesitan reentrenar o simular la operación, y quedan como compromisos para la
+entrega final.
+
+### Antes
+
+La figura presentada en la sesión solo mostraba el monto cubierto y los aciertos: con ella no se
+podía saber a cuántos clientes honestos se molesta.
+
+![Antes: monto cubierto y aciertos del tramo diario, sin fricción](img/modelado/m02_tramo_validacion.png){#fig-antes}
+
+### Después
+
+La medida nueva la genera el pipeline (paso `modelado`, en las 643 compras revisadas con cada
+orden en el mes de comprobación):
+
+{{< include _tablas/modelado_friccion.md >}}
+
+![Después: a quién llegan las revisiones con cada orden](img/modelado/m04_friccion.png){#fig-despues}
+
+Qué cambia con el ajuste (@fig-antes, @fig-despues y @tbl-modelado-friccion):
+
+- **Se confirma la conclusión de Diego en estos datos:** con la misma capacidad, el orden propuesto
+  revisa 300 compras legítimas, contra 624 de «mayor importe» y 617 al azar, y encuentra 343 fraudes
+  contra 19 y 26.
+- **Se hace visible a quién molesta:** 298 de las 300 legítimas revisadas son de importe alto,
+  cuando entre todas las legítimas solo el 23.8 % lo es. La fricción se concentra en los clientes
+  que compran por montos altos. Es consecuencia del criterio, porque la pérdida esperada multiplica
+  por el importe.
+- **El mensaje cambia:** ya no basta con decir que el orden molesta a menos clientes; hay que decir
+  a quiénes. Para Experiencia de Usuario, esto significa que la fricción se reduce a la mitad pero
+  recae en sus clientes de compras altas; recomendamos tratar esas llamadas con un protocolo propio
+  y lo monitorearíamos con la proporción de clientes de importe alto revisados que abandonan la
+  compra o reclaman.
+
+## Compromisos para la entrega final
+
+| Compromiso | Pedido por | Dónde se reportará |
+| :--- | :--- | :--- |
+| Resultado con brecha por el rezago del contracargo, con su rango entre periodos | Marisol | [Modelado](modelado.qmd) y evaluación |
+| Umbral fijo calibrado con días anteriores, medido día por día, y qué pasa con el sobrante | Paola | Modelado y evaluación |
+| Escenarios en pesos y distinción entre lo revisado y lo detenido | Marisol | Evaluación y dashboard |
+| Reglas con la parte del monto defraudado | Marisol | Modelado |
+| Material para dirección sin términos técnicos ni la línea de «meta de trabajo» | Marisol | Dashboard y pitch |
+
+## Material presentado
+
+### Material A: reglas {#material-a}
+
+::: {.callout-note collapse="true" title="Lo que encontramos en los datos de compras"}
+Contexto: no tenemos datos de Pagos Lumen. Usamos 590,540 compras en línea con tarjeta de una
+empresa de pagos de Estados Unidos, de seis meses (aproximadamente de diciembre de 2017 a junio de
+2018; la fuente no publica las fechas exactas), marcadas como fraude cuando hubo contracargo, el
+mismo criterio que usa Banco de México. En esos datos hay mucho más fraude que en México, así que
+lo que se traslada son los patrones, no las cifras. Buscamos solo en los primeros cuatro meses y
+comprobamos en el mes siguiente.
+
+En esos cuatro meses, 3.5 de cada 100 compras fueron fraude. Tres combinaciones de características
+concentran mucho más:
+
+1. Compras desde un teléfono móvil, con tarjeta de crédito, en la categoría de producto «C»: 21 de
+   cada 100 fueron fraude (6 veces lo normal), en 7,201 compras. En el mes siguiente, 17 de cada
+   100. (La empresa de origen no publica qué significa cada categoría de producto.)
+2. Compras de importe alto (entre 125 y 620 dólares) en la categoría de producto «H»: 22 de cada
+   100 fueron fraude, en 3,206 compras. En el mes siguiente, 18 de cada 100.
+3. Compras de importe muy bajo (menos de 8.65 dólares): 7.7 de cada 100 fueron fraude, poco más del
+   doble de lo normal, en 3,347 compras.
+
+Lo que estas combinaciones no dicen: por qué ocurre el fraude, ni qué pasaría al bloquear esas
+compras. Solo dicen dónde se concentra.
+:::
+
+### Material B: orden de la cola {#material-b}
+
+::: {.callout-note collapse="true" title="Cómo ordenaríamos la cola de revisión"}
+Hoy la cola se atiende por orden de llegada. Probamos otra forma: a cada compra se le calcula una
+pérdida esperada, que combina qué tan probable es que sea fraude y cuánto dinero está en juego, y
+cada día se revisan primero las de mayor pérdida esperada. El número de revisiones no cambia: el
+equipo seguiría revisando las mismas 300 de cada 40,000 compras (0.75 %), con la misma llamada.
+Tampoco cambia el bloqueo automático: este orden solo decide qué casos llegan primero a las
+analistas.
+
+Lo probamos con los mismos datos de compras de Estados Unidos: el modelo aprendió de los primeros
+cuatro meses y lo medimos en el mes siguiente, que no había visto, en cinco periodos de seis días.
+
+- Dinero defraudado que caería en esas revisiones: alrededor de 35 de cada 100 dólares
+  defraudados. Entre periodos varió de 26 a 43.
+  - Revisando primero las compras de mayor importe, sin modelo: alrededor de 8 de cada 100.
+  - Revisando al azar: alrededor de 1 de cada 100.
+- Fraude entre las compras revisadas: alrededor de la mitad (entre 35 y 67 de cada 100 según el
+  periodo), unas 15 veces la proporción de fraude de todas las compras.
+- Si la capacidad cambia (figura): con la mitad de revisiones (0.5 %), cerca de 30 de cada 100
+  dólares; con un poco más (1 %), cerca de 40.
+
+Qué tan seguro es (lo que todavía no sabemos):
+
+1. Es un resultado preliminar y probablemente optimista. En estos datos, cuando una cuenta tiene un
+   fraude, sus compras siguientes también se marcan como fraude, y el modelo pudo aprender a
+   reconocer esas cuentas. En la operación real el contracargo llega semanas después, así que esa
+   información no estaría disponible tan pronto. De hecho, el resultado baja conforme pasan los días
+   desde el entrenamiento. Lo vamos a medir antes de la entrega final.
+2. En México el fraude es mucho menos frecuente que en estos datos (unas 9 veces menos por número de
+   compras), así que la proporción de fraude entre lo revisado sería menor. La parte del dinero
+   cubierto es la que esperamos que se traslade mejor, y aun así es una proyección, no una medición
+   en Pagos Lumen.
+3. Todavía no lo traducimos a pesos: lo haremos con escenarios para la entrega final.
+
+Figuras que acompañaron el material: [monto cubierto según la capacidad](img/modelado/m03_capacidad.png)
+y la de «Antes» de esta página (@fig-antes).
+:::
