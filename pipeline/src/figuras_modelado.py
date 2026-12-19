@@ -6,8 +6,6 @@ nunca solo en el color (etiquetas directas y marcadores distintos).
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.ticker import PercentFormatter
-
 from eda.figuras import (  # también aplica el estilo común
     AMARILLO,
     AQUA,
@@ -15,6 +13,7 @@ from eda.figuras import (  # también aplica el estilo común
     NARANJA,
     TEXTO_2,
 )
+from matplotlib.ticker import PercentFormatter
 
 from .config import RAIZ
 
@@ -169,7 +168,52 @@ def m03_capacidad(res, cfg, log) -> None:
     _guardar(fig, cfg, "m03_capacidad", log)
 
 
+def m04_friccion(res, cfg, log) -> None:
+    """Quién recibe las revisiones: fraudes, legítimas de importe alto y legítimas del resto."""
+    f = res["friccion"].iloc[::-1].reset_index(drop=True)
+    corte = res["corte_importe_alto"]
+    partes = [
+        ("fraudes_revisados", "Fraude", NARANJA),
+        (
+            "legitimas_revisadas_importe_alto",
+            f"Legítima, importe alto (> {corte:,.0f} USD)",
+            AZUL,
+        ),
+        ("legitimas_revisadas_resto", "Legítima, resto", AQUA),
+    ]
+    fig, ax = plt.subplots(figsize=(10, 4.2))
+    izquierda = np.zeros(len(f))
+    for col, etiqueta, color in partes:
+        ax.barh(
+            f["modelo"], f[col], left=izquierda, color=color, label=etiqueta, height=0.6
+        )
+        for i, (x, v) in enumerate(zip(izquierda, f[col])):
+            if v >= 0.05 * f["revisadas"].iloc[0]:  # solo etiquetas que caben
+                ax.annotate(
+                    f"{int(v):,}",
+                    (x + v / 2, i),
+                    ha="center",
+                    va="center",
+                    fontsize=8,
+                    color="white",
+                )
+        izquierda += f[col].to_numpy()
+    ax.set_xlabel(
+        f"Compras revisadas en la validación ({int(f['revisadas'].iloc[0]):,} con cada orden)"
+    )
+    ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.18),
+        ncol=3,
+        fontsize=8,
+        frameon=False,
+    )
+    ax.set_title("A quién llegan las revisiones con cada orden, con la misma capacidad")
+    _guardar(fig, cfg, "m04_friccion", log)
+
+
 def figuras(res, clases, cfg, log) -> None:
     m01_clases(clases, cfg, log)
     m02_tramo(res, cfg, log)
     m03_capacidad(res, cfg, log)
+    m04_friccion(res, cfg, log)

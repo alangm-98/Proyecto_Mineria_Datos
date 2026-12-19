@@ -6,7 +6,6 @@ import math
 import numpy as np
 import pandas as pd
 import pytest
-
 from src import modelado as M
 
 LOG = logging.getLogger("pruebas")
@@ -179,3 +178,53 @@ def test_el_modelado_compara_con_las_lineas_base(cfg_mod):
     j = M.metricas_json(res, cfg_mod, clases)
     assert j["hiperparametros_elegidos"] == res["elegidos"]
     assert "prueba" in j["evaluado_en"]
+
+
+def test_el_tramo_separa_las_legitimas_por_importe():
+    """Fricción: legítimas revisadas y, de ellas, las de importe mayor que el corte."""
+    df = pd.DataFrame(
+        {
+            "dia_relativo": [1] * 200,
+            "TransactionID": np.arange(200),
+            "isFraud": [1, 0, 0, 0] + [0] * 196,
+            "TransactionAmt": np.array(
+                [500, 300, 20, 400] + [10] * 196, dtype="float32"
+            ),
+        }
+    )
+    puntaje = np.r_[[4, 3, 2, 1], np.zeros(196)]
+    dias = M.tramo_por_dia(
+        df, puntaje, 0.02, corte_alto=100.0
+    )  # CEIL(0.02 × 200) = 4 revisadas
+    fila = dias.iloc[0]
+    assert fila["en_tramo"] == 4 and fila["fraudes_tramo"] == 1
+    assert fila["legitimas_tramo"] == 3
+    assert (
+        fila["legitimas_importe_alto_tramo"] == 2
+    )  # 300 y 400 USD; 20 USD es del resto
+    assert (
+        fila["legitimas_importe_alto"] == 2
+    )  # en todo el día solo hay dos legítimas altas
+    m = M.medidas_tramo(dias)
+    assert m["legitimas_importe_alto"] == pytest.approx(2 / 3)
+
+
+def test_la_friccion_cuadra_y_su_corte_sale_del_entrenamiento(cfg_mod):
+    """Revisadas = fraudes + legítimas; legítimas = importe alto + resto; alterar los importes
+    de validación no cambia el corte de importe alto."""
+    df = analitico(cfg_mod["semilla"])
+    res = M.modelar(df, cfg_mod, LOG)
+    f = res["friccion"]
+    assert (f["revisadas"] == f["fraudes_revisados"] + f["legitimas_revisadas"]).all()
+    assert (
+        f["legitimas_revisadas"]
+        == f["legitimas_revisadas_importe_alto"] + f["legitimas_revisadas_resto"]
+    ).all()
+    assert f["pct_importe_alto_entre_legitimas_revisadas"].between(0, 1).all()
+
+    alterado = df.copy()
+    alterado.loc[alterado["dia_relativo"] > 120, "TransactionAmt"] *= 100
+    assert (
+        M.modelar(alterado, cfg_mod, LOG)["corte_importe_alto"]
+        == res["corte_importe_alto"]
+    )
