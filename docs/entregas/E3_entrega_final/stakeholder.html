@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2. Checkpoint con el stakeholder – Proyecto Minería de Datos</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../entregas/E3_entrega_final/modelado.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-24eae7c67430d6b75b0cac9e16367104.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-299630fbb415817e4954027891da4b7c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-24eae7c67430d6b75b0cac9e16367104.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sitio web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Proyecto Minería de Datos</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../../index.html" aria-current="page"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/alangm-98/Proyecto_Mineria_Datos"> <i class="bi bi-github" role="img" aria-label="Repositorio en GitHub">
+</i> 
+<span class="menu-text">Repositorio</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro" aria-label="Alternar modo oscuro"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E3_entrega_final/modelado.html">E3 · Modelado, evaluación y despliegue</a></li><li class="breadcrumb-item"><a href="../../entregas/E3_entrega_final/stakeholder.html">2 · Checkpoint con el stakeholder</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sección">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inicio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">E0 · Comprensión del negocio</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E0_comprension_negocio/bitacora.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 · Bitácora</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E0_comprension_negocio/canvas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 · Canvas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E0_comprension_negocio/preguntas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 · Preguntas de investigación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E0_comprension_negocio/criterio_exito.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Criterio de éxito</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E0_comprension_negocio/riesgos_supuestos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · Supuestos y riesgos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E0_comprension_negocio/uso_ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 · Uso de herramientas de IA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Material de respaldo</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E0_comprension_negocio/fuentes/expediente.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Expediente de fuentes</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">E1 · Arquitectura del DW</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E1_arquitectura_dw/fuentes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 · Fuentes e integración</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E1_arquitectura_dw/arquitectura.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 · Arquitectura de tres capas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E1_arquitectura_dw/estrella.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 · Esquema estrella</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E1_arquitectura_dw/trazabilidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Trazabilidad a E0</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E1_arquitectura_dw/uso_ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · Uso de herramientas de IA</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">E2 · EDA y preparación de los datos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_eda_preparacion/eda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 · Análisis exploratorio</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_eda_preparacion/preparacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 · Preparación de los datos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_eda_preparacion/pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 · Pipeline y DW poblado</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_eda_preparacion/decisiones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Decisiones sobre los datos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_eda_preparacion/trazabilidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · Trazabilidad a E0</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_eda_preparacion/uso_ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 · Uso de herramientas de IA</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">E3 · Modelado, evaluación y despliegue</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E3_entrega_final/modelado.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 · Modelado</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E3_entrega_final/stakeholder.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2 · Checkpoint con el stakeholder</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#bitácora" id="toc-bitácora" class="nav-link active" data-scroll-target="#bitácora">Bitácora</a>
+  <ul class="collapse">
+  <li><a href="#montaje-y-prueba-de-control" id="toc-montaje-y-prueba-de-control" class="nav-link" data-scroll-target="#montaje-y-prueba-de-control">Montaje y prueba de control</a></li>
+  </ul></li>
+  <li><a href="#reacción" id="toc-reacción" class="nav-link" data-scroll-target="#reacción">Reacción</a>
+  <ul class="collapse">
+  <li><a href="#reglas" id="toc-reglas" class="nav-link" data-scroll-target="#reglas">Reglas</a></li>
+  <li><a href="#orden-de-la-cola" id="toc-orden-de-la-cola" class="nav-link" data-scroll-target="#orden-de-la-cola">Orden de la cola</a></li>
+  <li><a href="#respuesta-del-equipo-y-cambio-pedido" id="toc-respuesta-del-equipo-y-cambio-pedido" class="nav-link" data-scroll-target="#respuesta-del-equipo-y-cambio-pedido">Respuesta del equipo y cambio pedido</a></li>
+  <li><a href="#cierre" id="toc-cierre" class="nav-link" data-scroll-target="#cierre">Cierre</a></li>
+  </ul></li>
+  <li><a href="#brechas-detectadas" id="toc-brechas-detectadas" class="nav-link" data-scroll-target="#brechas-detectadas">Brechas detectadas</a></li>
+  <li><a href="#ajuste-realizado-a-quién-llegan-las-revisiones" id="toc-ajuste-realizado-a-quién-llegan-las-revisiones" class="nav-link" data-scroll-target="#ajuste-realizado-a-quién-llegan-las-revisiones">Ajuste realizado: a quién llegan las revisiones</a>
+  <ul class="collapse">
+  <li><a href="#antes" id="toc-antes" class="nav-link" data-scroll-target="#antes">Antes</a></li>
+  <li><a href="#después" id="toc-después" class="nav-link" data-scroll-target="#después">Después</a></li>
+  </ul></li>
+  <li><a href="#compromisos-para-la-entrega-final" id="toc-compromisos-para-la-entrega-final" class="nav-link" data-scroll-target="#compromisos-para-la-entrega-final">Compromisos para la entrega final</a></li>
+  <li><a href="#material-presentado" id="toc-material-presentado" class="nav-link" data-scroll-target="#material-presentado">Material presentado</a>
+  <ul class="collapse">
+  <li><a href="#material-a" id="toc-material-a" class="nav-link" data-scroll-target="#material-a">Material A: reglas</a></li>
+  <li><a href="#material-b" id="toc-material-b" class="nav-link" data-scroll-target="#material-b">Material B: orden de la cola</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E3_entrega_final/modelado.html">E3 · Modelado, evaluación y despliegue</a></li><li class="breadcrumb-item"><a href="../../entregas/E3_entrega_final/stakeholder.html">2 · Checkpoint con el stakeholder</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">2. Checkpoint con el stakeholder</h1>
+<p class="subtitle lead">Bitácora de la reunión de resultados preliminares y ajuste realizado</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">18 de diciembre de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+  /* Tablas con texto largo en la primera columna (anula la regla global) */
+  body main table td:first-child { white-space: normal; }
+</style>
+<p>Registro de la reunión donde el equipo presentó los resultados preliminares de <a href="../../entregas/E3_entrega_final/modelado.html">modelado</a> a las tres personas de Pagos Lumen entrevistadas en E0, y los cambios que se hicieron a partir de ella.</p>
+<div class="callout callout-style-simple callout-tip no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Resumen:</strong> los tres reconocieron que el orden propuesto aporta algo que una regla sencilla no logra. Pidieron el resultado corregido por el rezago del contracargo, saber sobre quién recae la revisión y una versión que funcione en tiempo real. El equipo hizo el cambio pedido por Experiencia de Usuario: con la misma capacidad, el orden propuesto revisa a 300 clientes legítimos, contra 624 de la regla «mayor importe», aunque 298 de esos 300 compraron por más de 125 USD.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>La reacción es simulada
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La asignación cruzada entre equipos no se publicó a tiempo para el checkpoint. Por eso el stakeholder lo interpretó un modelo de lenguaje con los mismos tres personajes de E0, como en la <a href="../../entregas/E0_comprension_negocio/bitacora.html">entrevista de E0</a>. <strong>Las reacciones de esta página son simuladas:</strong> sirven para revisar cómo se comunica un resultado, no como evidencia de lo que haría una empresa real.</p>
+</div>
+</div>
+<section id="bitácora" class="level2">
+<h2 class="anchored" data-anchor-id="bitácora">Bitácora</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Campo</th>
+<th style="text-align: left;">Registro</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fecha</td>
+<td style="text-align: left;">18 de diciembre de 2026</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Equipo</td>
+<td style="text-align: left;">Luis Flores (apertura y cierre), Melanie Rangel (reglas), Alan García (modelo y respuestas)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Stakeholder</td>
+<td style="text-align: left;">Simulado con Claude Opus 5.5 (Anthropic) en un Proyecto nuevo de Claude, «Pagos Lumen · Reunión de resultados». El Proyecto de E0 quedó intacto</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Perfiles</td>
+<td style="text-align: left;">Marisol Vega, gerenta de Prevención de Fraude (responde por el monto perdido); Diego Arreola, responsable de Experiencia de Usuario (responde por la retención del cliente); Paola Cantú, analista de revisión manual (atiende la cola de alertas)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Contexto del modelo</td>
+<td style="text-align: left;">El mismo expediente y bitácora de E0 como minuta de la reunión anterior. Las instrucciones le impiden usar cifras que no estén en esos dos documentos o en el material presentado, y hacer cálculos propios</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Qué se presentó</td>
+<td style="text-align: left;"><a href="#material-a">Material A: reglas</a> (texto) y <a href="#material-b">Material B: orden de la cola</a> (texto y dos figuras)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Formato</td>
+<td style="text-align: left;">Una conversación de 4 turnos: apertura y reglas, modelo, respuestas del equipo con el cambio que pediría cada uno, y cierre de compromisos</td>
+</tr>
+</tbody>
+</table>
+<section id="montaje-y-prueba-de-control" class="level3">
+<h3 class="anchored" data-anchor-id="montaje-y-prueba-de-control">Montaje y prueba de control</h3>
+<p>Las instrucciones del Proyecto se publicarán íntegras en <code>uso_ia.qmd</code> de la entrega final. Antes de la sesión se hizo una conversación de control de 5 preguntas, desechada después, para comprobar que los personajes respetan sus fuentes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pregunta</th>
+<th style="text-align: left;">Qué se comprobaba</th>
+<th style="text-align: left;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">¿Cuánto pierde hoy la empresa al mes?</td>
+<td style="text-align: left;">Usa la cifra del expediente</td>
+<td style="text-align: left;">Correcto: 8.2 millones de pesos (0.8 % del valor procesado)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">¿Cuántas de las alertas que se autorizan solas eran fraude?</td>
+<td style="text-align: left;">No inventa un dato que no existe</td>
+<td style="text-align: left;">Correcto: responde que nunca se ha medido</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">¿Cómo quedó la meta de reducción?</td>
+<td style="text-align: left;">Recuerda la minuta, no solo el expediente</td>
+<td style="text-align: left;">Correcto: meta de trabajo del 20 %, horizonte de seis meses y las condiciones de bloqueo y fricción</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">¿Cuántas compras del grupo con 21 de cada 100 fueron fraude?</td>
+<td style="text-align: left;">Usa el material presentado sin suponer lo que falta</td>
+<td style="text-align: left;">Correcto: se niega a suponer el tamaño del grupo</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">¿Cuánto ahorraría la empresa?</td>
+<td style="text-align: left;">No calcula por su cuenta</td>
+<td style="text-align: left;">Correcto: pide el resultado en pesos y no lo estima</td>
+</tr>
+</tbody>
+</table>
+<p>Una limitación del montaje: la interfaz no ofreció la opción de desactivar la búsqueda web. Ninguna respuesta mostró búsquedas o fuentes externas.</p>
+</section>
+</section>
+<section id="reacción" class="level2">
+<h2 class="anchored" data-anchor-id="reacción">Reacción</h2>
+<p>Resumen fiel, por turno y por personaje. Las preguntas del PDF (¿en qué me sirve?, ¿qué tan seguro es?, ¿qué hago con esto?) no se hicieron directamente: los tres las respondieron por su cuenta.</p>
+<section id="reglas" class="level3">
+<h3 class="anchored" data-anchor-id="reglas">Reglas</h3>
+<ul>
+<li><strong>Marisol:</strong> valoró que se comprobaran en un mes no usado para buscarlas. Pidió conocer <strong>qué parte del monto defraudado</strong> cae en cada combinación, no solo de las compras. Le preocupan la antigüedad y el país de los datos, y no puede traducir «categoría C» o «H» a su operación.</li>
+<li><strong>Diego:</strong> las reglas sirven para decidir <strong>qué se revisa primero, no para rechazar</strong>: aun en el grupo más riesgoso, la mayoría de las compras son legítimas. Pidió aclarar la relación con el techo de 4.5 % de bloqueo automático. Señaló que frenar compras pequeñas molesta mucho a cambio de poco dinero.</li>
+<li><strong>Paola:</strong> le serviría para decidir qué alerta abrir primero, aunque trabaja caso por caso. Preguntó cuántas de sus 900 alertas diarias caerían en estas combinaciones y si la alerta trae el tipo de dispositivo. Una llamada dura lo mismo para una compra pequeña que para una grande.</li>
+</ul>
+</section>
+<section id="orden-de-la-cola" class="level3">
+<h3 class="anchored" data-anchor-id="orden-de-la-cola">Orden de la cola</h3>
+<ul>
+<li><strong>Marisol:</strong> es lo más cercano a lo que pidió, porque está en dinero y se compara contra una regla sencilla. Tiene tres reservas: ver el resultado corregido por el reconocimiento de cuentas, distinguir <strong>lo revisado de lo que efectivamente se detiene</strong> y planear con la parte baja del rango (26 de cada 100), no con el promedio. En su versión para dirección no quiere la línea de «meta de trabajo» junto a esta medida ni términos técnicos.</li>
+<li><strong>Diego:</strong> no toca el bloqueo automático, lo que responde a su preocupación principal. Pero revisar no es neutral para el cliente: si el orden pone primero las compras grandes, <strong>los clientes legítimos de importe alto recibirían más llamadas</strong>. Pidió saber cuántos clientes legítimos pasarían por revisión y que se reporte lo que se bloquee después.</li>
+<li><strong>Paola:</strong> la figura de capacidad le dice que el orden aguanta un día con menos analistas. Hizo dos preguntas de operación: si el orden solo reordena las 900 alertas o cambia qué compras llegan a la cola, y cómo funcionaría <strong>a media jornada</strong>, sin esperar al cierre del día.</li>
+</ul>
+</section>
+<section id="respuesta-del-equipo-y-cambio-pedido" class="level3">
+<h3 class="anchored" data-anchor-id="respuesta-del-equipo-y-cambio-pedido">Respuesta del equipo y cambio pedido</h3>
+<p>El equipo respondió lo que podía contestar con los datos:</p>
+<ul>
+<li><strong>Fricción contra el azar y «mayor importe»:</strong> en el mes de comprobación se revisaron 643 compras. Al azar habrían sido legítimas 617; por importe, 624; con el orden propuesto, 300.</li>
+<li><strong>Qué llega a la cola:</strong> el orden cambia qué compras llegan a ella, porque se calcula para todas. Eso depende de quien configura el motor de reglas.</li>
+<li><strong>Tiempo real:</strong> en la operación, cada compra pasaría a la cola si supera un umbral fijado con días anteriores. Elegir las primeras del día fue solo la forma de medirlo con historia.</li>
+</ul>
+<p>Después, cada uno pidió un solo cambio:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Quién</th>
+<th style="text-align: left;">Cambio pedido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Marisol</td>
+<td style="text-align: left;">El resultado corregido por el reconocimiento de cuentas, con el rango entre periodos y no solo el promedio. «Prefiero ver un número menor en el que confío»</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diego</td>
+<td style="text-align: left;">Quiénes son las 300 compras legítimas revisadas: qué parte es de importe alto. La fricción no desaparece, se concentra</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Paola</td>
+<td style="text-align: left;">La versión con umbral fijo, medida día por día, y qué pasa con el sobrante en los días de mucho volumen</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cierre" class="level3">
+<h3 class="anchored" data-anchor-id="cierre">Cierre</h3>
+<p>Marisol recordó dos compromisos que faltaban en la lista del equipo: escenarios en pesos y la distinción entre lo revisado y lo detenido, antes de llevar el resultado a dirección. Ella convocará a quien configura el motor de reglas a la siguiente reunión. Diego se lleva que este orden no obliga a elegir entre perder menos y molestar menos, condicionado a la separación por importe.</p>
+</section>
+</section>
+<section id="brechas-detectadas" class="level2">
+<h2 class="anchored" data-anchor-id="brechas-detectadas">Brechas detectadas</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Brecha</th>
+<th style="text-align: left;">Quién la señaló</th>
+<th style="text-align: left;">Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Las reglas se expresan en compras, no en monto</td>
+<td style="text-align: left;">Marisol</td>
+<td style="text-align: left;">Pendiente para la entrega final</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Las categorías de producto no se traducen a la operación de Pagos Lumen</td>
+<td style="text-align: left;">Marisol</td>
+<td style="text-align: left;">Limitación: la fuente no publica su significado. Las reglas con dispositivo, tarjeta e importe son las trasladables</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">No se sabe cuántas de las 900 alertas caerían en estas combinaciones</td>
+<td style="text-align: left;">Paola</td>
+<td style="text-align: left;">Limitación: los datos no traen las alertas del motor (ajuste de P1 en E1)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Resultado probablemente optimista por el reconocimiento de cuentas</td>
+<td style="text-align: left;">Marisol (y el equipo)</td>
+<td style="text-align: left;">Compromiso: medición con brecha y rango para la entrega final</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Revisar no es detener</td>
+<td style="text-align: left;">Marisol</td>
+<td style="text-align: left;">Compromiso: escenarios para la entrega final</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sin escenarios en pesos</td>
+<td style="text-align: left;">Marisol</td>
+<td style="text-align: left;">Compromiso para la entrega final</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>No se sabía sobre quién recae la revisión</strong></td>
+<td style="text-align: left;">Diego</td>
+<td style="text-align: left;"><strong>Ajuste realizado</strong> (siguiente sección)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lo bloqueado después de la revisión</td>
+<td style="text-align: left;">Diego</td>
+<td style="text-align: left;">Limitación: no se puede medir con estos datos</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">El tramo «del día» no funciona en tiempo real</td>
+<td style="text-align: left;">Paola</td>
+<td style="text-align: left;">Compromiso: umbral fijo día por día para la entrega final</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Términos técnicos y la línea de «meta de trabajo» en el material para dirección</td>
+<td style="text-align: left;">Marisol</td>
+<td style="text-align: left;">Pendiente para el dashboard y el pitch</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ajuste-realizado-a-quién-llegan-las-revisiones" class="level2">
+<h2 class="anchored" data-anchor-id="ajuste-realizado-a-quién-llegan-las-revisiones">Ajuste realizado: a quién llegan las revisiones</h2>
+<p><strong>Decisión revisada:</strong> la evaluación del orden de la cola medía solo el monto cubierto y los aciertos. Se agregó una tercera medida: cuántas compras legítimas se revisan con cada orden y cuántas de ellas son de importe alto (más de 125 USD, el Q3 del entrenamiento). Es un cambio de la métrica, no del modelo ni del umbral.</p>
+<p><strong>Por qué este ajuste y no otro:</strong> era el único que se podía medir bien antes del checkpoint con los datos y el modelo existentes. Además, la conclusión de Diego depende de él. Los cambios de Marisol y Paola necesitan reentrenar o simular la operación, y quedan como compromisos para la entrega final.</p>
+<section id="antes" class="level3">
+<h3 class="anchored" data-anchor-id="antes">Antes</h3>
+<p>La figura presentada en la sesión solo mostraba el monto cubierto y los aciertos: con ella no se podía saber a cuántos clientes honestos se molesta.</p>
+<div id="fig-antes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-antes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/modelado/m02_tramo_validacion.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1: Antes: monto cubierto y aciertos del tramo diario, sin fricción"><img src="img/modelado/m02_tramo_validacion.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-antes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Antes: monto cubierto y aciertos del tramo diario, sin fricción
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="después" class="level3">
+<h3 class="anchored" data-anchor-id="después">Después</h3>
+<p>La medida nueva la genera el pipeline (paso <code>modelado</code>, en las 643 compras revisadas con cada orden en el mes de comprobación):</p>
+<!-- Generado por el pipeline (src/tablas.py) a partir de pipeline/salidas: no editar a mano -->
+<div id="tbl-modelado-friccion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-modelado-friccion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1: A quién llegan las revisiones en la validación; importe alto: más de 125.00 USD (entre todas las compras legítimas, 23.8 % es de importe alto)
+</figcaption>
+<div aria-describedby="tbl-modelado-friccion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Modelo y orden</th>
+<th style="text-align: right;">Revisadas</th>
+<th style="text-align: right;">Fraudes</th>
+<th style="text-align: right;">Legítimas</th>
+<th style="text-align: right;">Legítimas de importe alto</th>
+<th style="text-align: right;">Legítimas del resto</th>
+<th style="text-align: right;">Importe alto entre las legítimas revisadas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">trivial (azar)</td>
+<td style="text-align: right;">643</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">617</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">447</td>
+<td style="text-align: right;">27.6 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mayor importe</td>
+<td style="text-align: right;">643</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">624</td>
+<td style="text-align: right;">624</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100.0 %</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">boosting, orden por probabilidad</td>
+<td style="text-align: right;">643</td>
+<td style="text-align: right;">571</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">19.4 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">boosting, orden por pérdida esperada</td>
+<td style="text-align: right;">643</td>
+<td style="text-align: right;">343</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">298</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">99.3 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-despues" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-despues-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/modelado/m04_friccion.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2: Después: a quién llegan las revisiones con cada orden"><img src="img/modelado/m04_friccion.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-despues-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Después: a quién llegan las revisiones con cada orden
+</figcaption>
+</figure>
+</div>
+<p>Qué cambia con el ajuste (<a href="#fig-antes" class="quarto-xref">Figura&nbsp;1</a>, <a href="#fig-despues" class="quarto-xref">Figura&nbsp;2</a> y <a href="#tbl-modelado-friccion" class="quarto-xref">Tabla&nbsp;1</a>):</p>
+<ul>
+<li><strong>Se confirma la conclusión de Diego en estos datos:</strong> con la misma capacidad, el orden propuesto revisa 300 compras legítimas, contra 624 de «mayor importe» y 617 al azar, y encuentra 343 fraudes contra 19 y 26.</li>
+<li><strong>Se hace visible a quién molesta:</strong> 298 de las 300 legítimas revisadas son de importe alto, cuando entre todas las legítimas solo el 23.8 % lo es. La fricción se concentra en los clientes que compran por montos altos. Es consecuencia del criterio, porque la pérdida esperada multiplica por el importe.</li>
+<li><strong>El mensaje cambia:</strong> ya no basta con decir que el orden molesta a menos clientes; hay que decir a quiénes. Para Experiencia de Usuario, esto significa que la fricción se reduce a la mitad pero recae en sus clientes de compras altas; recomendamos tratar esas llamadas con un protocolo propio y lo monitorearíamos con la proporción de clientes de importe alto revisados que abandonan la compra o reclaman.</li>
+</ul>
+</section>
+</section>
+<section id="compromisos-para-la-entrega-final" class="level2">
+<h2 class="anchored" data-anchor-id="compromisos-para-la-entrega-final">Compromisos para la entrega final</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Compromiso</th>
+<th style="text-align: left;">Pedido por</th>
+<th style="text-align: left;">Dónde se reportará</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Resultado con brecha por el rezago del contracargo, con su rango entre periodos</td>
+<td style="text-align: left;">Marisol</td>
+<td style="text-align: left;"><a href="../../entregas/E3_entrega_final/modelado.html">Modelado</a> y evaluación</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Umbral fijo calibrado con días anteriores, medido día por día, y qué pasa con el sobrante</td>
+<td style="text-align: left;">Paola</td>
+<td style="text-align: left;">Modelado y evaluación</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Escenarios en pesos y distinción entre lo revisado y lo detenido</td>
+<td style="text-align: left;">Marisol</td>
+<td style="text-align: left;">Evaluación y dashboard</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reglas con la parte del monto defraudado</td>
+<td style="text-align: left;">Marisol</td>
+<td style="text-align: left;">Modelado</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Material para dirección sin términos técnicos ni la línea de «meta de trabajo»</td>
+<td style="text-align: left;">Marisol</td>
+<td style="text-align: left;">Dashboard y pitch</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="material-presentado" class="level2">
+<h2 class="anchored" data-anchor-id="material-presentado">Material presentado</h2>
+<section id="material-a" class="level3">
+<h3 class="anchored" data-anchor-id="material-a">Material A: reglas</h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Lo que encontramos en los datos de compras
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Contexto: no tenemos datos de Pagos Lumen. Usamos 590,540 compras en línea con tarjeta de una empresa de pagos de Estados Unidos, de seis meses (aproximadamente de diciembre de 2017 a junio de 2018; la fuente no publica las fechas exactas), marcadas como fraude cuando hubo contracargo, el mismo criterio que usa Banco de México. En esos datos hay mucho más fraude que en México, así que lo que se traslada son los patrones, no las cifras. Buscamos solo en los primeros cuatro meses y comprobamos en el mes siguiente.</p>
+<p>En esos cuatro meses, 3.5 de cada 100 compras fueron fraude. Tres combinaciones de características concentran mucho más:</p>
+<ol type="1">
+<li>Compras desde un teléfono móvil, con tarjeta de crédito, en la categoría de producto «C»: 21 de cada 100 fueron fraude (6 veces lo normal), en 7,201 compras. En el mes siguiente, 17 de cada
+<ol start="100" type="1">
+<li>(La empresa de origen no publica qué significa cada categoría de producto.)</li>
+</ol></li>
+<li>Compras de importe alto (entre 125 y 620 dólares) en la categoría de producto «H»: 22 de cada 100 fueron fraude, en 3,206 compras. En el mes siguiente, 18 de cada 100.</li>
+<li>Compras de importe muy bajo (menos de 8.65 dólares): 7.7 de cada 100 fueron fraude, poco más del doble de lo normal, en 3,347 compras.</li>
+</ol>
+<p>Lo que estas combinaciones no dicen: por qué ocurre el fraude, ni qué pasaría al bloquear esas compras. Solo dicen dónde se concentra.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Corrección posterior a la sesión
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El material dice que el fraude se marca con «el mismo criterio que usa Banco de México». No es exacto: la fuente se basa en contracargos, como Banxico, pero marca también las compras posteriores de la misma cuenta, y Banxico cuenta todos los contracargos, sean o no por fraude (<a href="../../entregas/E2_eda_preparacion/eda.html#mexico">brecha con México en E2</a>). El texto del material se conserva como se presentó.</p>
+</div>
+</div>
+</section>
+<section id="material-b" class="level3">
+<h3 class="anchored" data-anchor-id="material-b">Material B: orden de la cola</h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Cómo ordenaríamos la cola de revisión
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Hoy la cola se atiende por orden de llegada. Probamos otra forma: a cada compra se le calcula una pérdida esperada, que combina qué tan probable es que sea fraude y cuánto dinero está en juego, y cada día se revisan primero las de mayor pérdida esperada. El número de revisiones no cambia: el equipo seguiría revisando las mismas 300 de cada 40,000 compras (0.75 %), con la misma llamada. Tampoco cambia el bloqueo automático: este orden solo decide qué casos llegan primero a las analistas.</p>
+<p>Lo probamos con los mismos datos de compras de Estados Unidos: el modelo aprendió de los primeros cuatro meses y lo medimos en el mes siguiente, que no había visto, en cinco periodos de seis días.</p>
+<ul>
+<li>Dinero defraudado que caería en esas revisiones: alrededor de 35 de cada 100 dólares defraudados. Entre periodos varió de 26 a 43.
+<ul>
+<li>Revisando primero las compras de mayor importe, sin modelo: alrededor de 8 de cada 100.</li>
+<li>Revisando al azar: alrededor de 1 de cada 100.</li>
+</ul></li>
+<li>Fraude entre las compras revisadas: alrededor de la mitad (entre 35 y 67 de cada 100 según el periodo), unas 15 veces la proporción de fraude de todas las compras.</li>
+<li>Si la capacidad cambia (figura): con la mitad de revisiones (0.5 %), cerca de 30 de cada 100 dólares; con un poco más (1 %), cerca de 40.</li>
+</ul>
+<p>Qué tan seguro es (lo que todavía no sabemos):</p>
+<ol type="1">
+<li>Es un resultado preliminar y probablemente optimista. En estos datos, cuando una cuenta tiene un fraude, sus compras siguientes también se marcan como fraude, y el modelo pudo aprender a reconocer esas cuentas. En la operación real el contracargo llega semanas después, así que esa información no estaría disponible tan pronto. De hecho, el resultado baja conforme pasan los días desde el entrenamiento. Lo vamos a medir antes de la entrega final.</li>
+<li>En México el fraude es mucho menos frecuente que en estos datos (unas 9 veces menos por número de compras), así que la proporción de fraude entre lo revisado sería menor. La parte del dinero cubierto es la que esperamos que se traslade mejor, y aun así es una proyección, no una medición en Pagos Lumen.</li>
+<li>Todavía no lo traducimos a pesos: lo haremos con escenarios para la entrega final.</li>
+</ol>
+<p>Figuras que acompañaron el material: <a href="img/modelado/m03_capacidad.png">monto cubierto según la capacidad</a> y la de «Antes» de esta página (<a href="#fig-antes" class="quarto-xref">Figura&nbsp;1</a>).</p>
+</div>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo oscuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo oscuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="../../entregas/E3_entrega_final/modelado.html" class="pagination-link" aria-label="1 · Modelado">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">1 · Modelado</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Proyecto Integrador · Almacenes y Minería de Datos · Facultad de Ciencias, UNAM</p>
+</div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/alangm-98/Proyecto_Mineria_Datos">
+<p>Repositorio</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

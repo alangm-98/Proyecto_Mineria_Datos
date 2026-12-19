@@ -11,11 +11,12 @@ lightbox: true
 </style>
 
 Registro de la reunión donde el equipo presentó los resultados preliminares de
-[modelado](modelado.qmd) a las tres personas de Pagos Lumen entrevistadas en E0, y cambios que a partir de ella.
+[modelado](modelado.qmd) a las tres personas de Pagos Lumen entrevistadas en E0, y los cambios que
+se hicieron a partir de ella.
 
 ::: {.callout-tip appearance="minimal"}
 **Resumen:** los tres reconocieron que el orden propuesto aporta algo que una regla sencilla no
-logra. Pidieron, el resultado corregido por el rezago del
+logra. Pidieron el resultado corregido por el rezago del
 contracargo, saber sobre quién recae la revisión y una versión que funcione en tiempo real. El
 equipo hizo el cambio pedido por Experiencia de Usuario: con la misma capacidad, el orden propuesto
 revisa a 300 clientes legítimos, contra 624 de la regla «mayor importe», aunque 298 de esos 300
@@ -211,6 +212,14 @@ concentran mucho más:
 
 Lo que estas combinaciones no dicen: por qué ocurre el fraude, ni qué pasaría al bloquear esas
 compras. Solo dicen dónde se concentra.
+:::
+
+::: {.callout-warning appearance="minimal" title="Corrección posterior a la sesión"}
+El material dice que el fraude se marca con «el mismo criterio que usa Banco de México». No es
+exacto: la fuente se basa en contracargos, como Banxico, pero marca también las compras posteriores
+de la misma cuenta, y Banxico cuenta todos los contracargos, sean o no por fraude
+([brecha con México en E2](../E2_eda_preparacion/eda.qmd#mexico)). El texto del material se
+conserva como se presentó.
 :::
 
 ### Material B: orden de la cola {#material-b}
