@@ -1,0 +1,185 @@
+{
+  "variable_objetivo": "isFraud",
+  "particion": {
+    "entrenamiento": [
+      1,
+      120
+    ],
+    "validacion": [
+      121,
+      150
+    ],
+    "prueba": [
+      151,
+      182
+    ]
+  },
+  "clases": [
+    {
+      "particion": "entrenamiento",
+      "compras": 414542,
+      "fraudes": 14600,
+      "tasa_fraude": 0.035219591742211884
+    },
+    {
+      "particion": "validacion",
+      "compras": 83571,
+      "fraudes": 2850,
+      "tasa_fraude": 0.03410273898840507
+    },
+    {
+      "particion": "prueba",
+      "compras": 92427,
+      "fraudes": 3213,
+      "tasa_fraude": 0.03476256937907754
+    }
+  ],
+  "evaluado_en": "validación (5 bloques); la partición de prueba aún no se usa",
+  "tramo_revisado": 0.0075,
+  "columnas": 262,
+  "hiperparametros_elegidos": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 63,
+    "max_iter": 200
+  },
+  "criterio_de_eleccion": "mayor monto cubierto medio en validación (orden por pérdida esperada); desempate: PR-AUC",
+  "comparacion": {
+    "trivial (azar)": {
+      "aciertos": {
+        "media": 0.04157269676163148,
+        "de": 0.020702629417448663
+      },
+      "recall": {
+        "media": 0.009355078881650897,
+        "de": 0.0043894660475223175
+      },
+      "f1": {
+        "media": 0.015255284529243619,
+        "de": 0.007215512018065095
+      },
+      "monto_cubierto": {
+        "media": 0.009287280933272154,
+        "de": 0.0020163061577917227
+      },
+      "veces_azar": {
+        "media": 1.2163849362949066,
+        "de": 0.5756754883744762
+      },
+      "pr_auc": {
+        "media": 0.03414243826635652,
+        "de": 0.0030705282637111843
+      },
+      "roc_auc": {
+        "media": 0.5,
+        "de": 0.0
+      }
+    },
+    "mayor importe": {
+      "aciertos": {
+        "media": 0.028004415180706434,
+        "de": 0.021975456957831544
+      },
+      "recall": {
+        "media": 0.00636397027314623,
+        "de": 0.005080787600885265
+      },
+      "f1": {
+        "media": 0.010363787837418075,
+        "de": 0.008253611195982339
+      },
+      "monto_cubierto": {
+        "media": 0.08365421131337426,
+        "de": 0.05173697480115088
+      },
+      "veces_azar": {
+        "media": 0.8294913470312612,
+        "de": 0.6673177714410581
+      },
+      "pr_auc": {
+        "media": 0.0415271279745562,
+        "de": 0.006945160466388981
+      },
+      "roc_auc": {
+        "media": 0.5149085964493161,
+        "de": 0.012276818572935779
+      }
+    },
+    "boosting, orden por probabilidad": {
+      "aciertos": {
+        "media": 0.8827881353761017,
+        "de": 0.07920362906837289
+      },
+      "recall": {
+        "media": 0.1999722600158181,
+        "de": 0.02162627644350989
+      },
+      "f1": {
+        "media": 0.3257321589031553,
+        "de": 0.03216375246212402
+      },
+      "monto_cubierto": {
+        "media": 0.13483478250804476,
+        "de": 0.018056881336532275
+      },
+      "veces_azar": {
+        "media": 25.985714513584764,
+        "de": 2.8468437926805947
+      },
+      "pr_auc": {
+        "media": 0.5609626164288195,
+        "de": 0.1121059878992838
+      },
+      "roc_auc": {
+        "media": 0.9162041074206904,
+        "de": 0.020832264952427345
+      }
+    },
+    "boosting, orden por pérdida esperada": {
+      "aciertos": {
+        "media": 0.5273399859943978,
+        "de": 0.13438451997951834
+      },
+      "recall": {
+        "media": 0.11829542001457978,
+        "de": 0.02651085111844223
+      },
+      "f1": {
+        "media": 0.19307221362586255,
+        "de": 0.04421854562101085
+      },
+      "monto_cubierto": {
+        "media": 0.35135497323737636,
+        "de": 0.06261913505912264
+      },
+      "veces_azar": {
+        "media": 15.37487671968302,
+        "de": 3.4743531777085317
+      },
+      "pr_auc": {
+        "media": 0.5609626164288195,
+        "de": 0.1121059878992838
+      },
+      "roc_auc": {
+        "media": 0.9162041074206904,
+        "de": 0.020832264952427345
+      }
+    }
+  },
+  "medidas_tecnicas": {
+    "monto_cubierto": {
+      "valor": 0.35135497323737636,
+      "piso": 0.0758,
+      "meta": 0.2,
+      "supera_piso": true,
+      "alcanza_meta": true
+    },
+    "aciertos_veces_azar": {
+      "valor": 25.985714513584764,
+      "piso": 1.0,
+      "regla_en_validacion": 0.8294913470312612,
+      "meta": 2.0,
+      "supera_piso_y_regla": true,
+      "alcanza_meta": true
+    }
+  }
+}

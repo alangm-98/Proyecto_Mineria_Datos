@@ -6,10 +6,10 @@ import re
 import numpy as np
 import pandas as pd
 import pytest
+from conftest import DIAS_IEEE
+
 from src import particion as P
 from src.limpieza import _particion
-
-from conftest import DIAS_IEEE
 
 
 def test_config_real_cubre_los_182_dias_en_orden_y_sin_traslape(cfg):
@@ -91,9 +91,11 @@ def test_entrenamiento_no_cambia_si_se_alteran_validacion_y_prueba(cfg, transacc
     alterado.loc[despues, "TransactionAmt"] *= 100
     alterado.loc[despues, "isFraud"] = 1 - alterado.loc[despues, "isFraud"]
     alterado = alterado.drop(alterado[despues].index[::2])
-    extra = alterado[alterado["dia_relativo"] == DIAS_IEEE].assign(
+    # filas nuevas en el primer día de validación y en el último de prueba
+    extra = alterado[alterado["dia_relativo"].isin([ini_val, DIAS_IEEE])].assign(
         TransactionID=lambda d: d["TransactionID"] + 10**6
     )
+    assert (extra["dia_relativo"] == ini_val).any()
     alterado = pd.concat([alterado, extra], ignore_index=False)
 
     ahora = P.separar(alterado, cfg)["entrenamiento"]
