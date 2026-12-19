@@ -193,11 +193,14 @@ reglas:
   particion_estabilidad: validacion # soporte, confianza y lift se recalculan aquí para ver si se sostienen
   # Ítems: producto, tarjeta, dispositivo y correo (dimensiones del DW), importe en 5 tramos con
   # los cortes de la limpieza (limpieza.iqr_k), franja horaria y fraude.
-  franjas_horarias: # hora del día de la fuente; su referencia no se publica
-    madrugada: [0, 5]
-    mañana: [6, 11]
-    tarde: [12, 17]
-    noche: [18, 23]
+  # Franjas de la hora del día de la fuente. Se nombran por sus horas y no como «mañana» o
+  # «noche»: la referencia de la hora no se publica y probablemente no es la hora local
+  # (la franja de 6 a 11 h tiene solo el 4 % de las compras).
+  franjas_horarias:
+    "00-05 h": [0, 5]
+    "06-11 h": [6, 11]
+    "12-17 h": [12, 17]
+    "18-23 h": [18, 23]
   # Sensibilidad: soporte mínimo de la regla (compras con antecedente y consecuente) x confianza mínima
   soportes: [0.005, 0.002, 0.001, 0.0005]
   confianzas: [0.05, 0.07, 0.10]
