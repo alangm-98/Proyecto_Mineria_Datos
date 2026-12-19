@@ -66,8 +66,8 @@ FP-Growth se corrió con cuatro soportes y tres confianzas mínimos (@tbl-reglas
 Se eligió **soporte 0.05 % y confianza 7 %**:
 
 - **Confianza 7 %:** es el redondeo de 2 × 3.52 %, la tasa de fraude del entrenamiento. Una regla
-  así, usada para llenar la cola, ya cumpliría la meta provisional de E2 de acertar 2 veces más que
-  el azar. Al redondear, una regla con confianza entre 7.00 % y 7.04 % pasaría sin llegar
+  así, usada para llenar la cola, ya cumpliría la meta provisional de E2 de acertar 2 veces la tasa
+  del azar. Al redondear, una regla con confianza entre 7.00 % y 7.04 % pasaría sin llegar
   exactamente a 2 veces; no ocurre en ninguna de las principales, cuyo lift va de 5.45 a 8.81.
 - **Soporte 0.05 %:** al menos unas 207 compras fraudulentas de entrenamiento por regla. Las
   combinaciones más estrictas dejan entre 4 y 31 reglas útiles, pocas para elegir 10 con holgura.
@@ -122,8 +122,8 @@ tener presente.
 Frases accionables:
 
 - **Regla 7:** para el equipo de revisión, esto significa que una compra móvil con crédito en la
-  categoría C tiene seis veces más probabilidad de ser fraude; recomendamos subirla en la cola de
-  revisión y lo monitorearíamos con la tasa de fraude mensual de esa combinación entre lo revisado.
+  categoría C tiene seis veces la tasa de fraude; recomendamos subirla en la cola de revisión y
+  lo monitorearíamos con la tasa de fraude mensual de esa combinación entre lo revisado.
 - **Regla 6:** para Prevención de Fraude, esto significa que en la categoría H el fraude se
   concentra en importes de 125 a 620.63 USD; recomendamos priorizar esas compras y lo
   monitorearíamos con la proporción del monto defraudado que cae en esa combinación.
@@ -146,9 +146,11 @@ ficha del modelo.
 
 ### Variable objetivo y clases
 
-La variable objetivo es `isFraud`, la marca de contracargo de la fuente. Es el mismo concepto que la
-métrica de contracargos de Banxico y no se discretiza. Responde a P1 (qué compras separan el
-fraude) y, ponderada por el importe, a P2 (qué parte del monto cubre el tramo revisado).
+La variable objetivo es `isFraud`, la marca de contracargo de la fuente, y no se discretiza. Se basa
+en contracargos, como la métrica de Banxico, pero no es la misma definición: la fuente marca también
+las compras posteriores de la cuenta, y Banxico cuenta todos los contracargos, sean o no por fraude
+([brecha con México en E2](../E2_eda_preparacion/eda.qmd#mexico)). Responde a P1 (qué compras
+separan el fraude) y, ponderada por el importe, a P2 (qué parte del monto cubre el tramo revisado).
 
 ![Tasa de fraude por partición](img/modelado/m01_clases.png){#fig-clases width="70%"}
 
@@ -235,8 +237,10 @@ Lectura de @tbl-modelado-comparacion y @fig-tramo:
 
 **Mover el umbral** es cambiar la capacidad (@tbl-modelado-capacidad y @fig-capacidad). Con la
 mitad de las revisiones (0.5 %) el orden por pérdida esperada cubre 30.4 % del monto, y con 0.25 %
-todavía 22.6 %, más que «mayor importe» con 1.5 % (18.0 %). En la operación, el umbral sería una
-puntuación fija calibrada con días anteriores, no el corte del día; esa versión aún no se mide.
+todavía 22.6 %, más que «mayor importe» con 1.5 % (18.0 %). Al 0.75 % esta tabla da 36.2 % y la
+comparación 35.14 %: la primera suma toda la validación y la segunda es la media de los 5
+bloques. En la operación, el umbral sería una puntuación fija calibrada con días anteriores, no el
+corte del día; esa versión aún no se mide.
 
 ### Fricción: a quién llegan las revisiones
 
