@@ -180,6 +180,11 @@ medidas_tecnicas:
   aciertos_sobre_azar_regla: 0.85
   aciertos_sobre_azar_meta: 2.0 # provisional
 
+# Tablas en Markdown para las páginas de E3 (src/tablas.py): se generan con las salidas
+# de los pasos reglas y modelado y se incluyen en las páginas con {{< include >}}.
+tablas_paginas:
+  carpeta: ../entregas/E3_entrega_final/_tablas # relativa a pipeline/
+
 # Reglas de asociación: src/reglas.py (paso reglas).
 # Transacción = una compra del DW (hechos_transaccion); ítem = atributo=valor discretizado.
 reglas:

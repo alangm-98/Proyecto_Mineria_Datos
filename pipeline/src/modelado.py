@@ -544,6 +544,9 @@ def guardar(res: dict, clases: pd.DataFrame, cfg: dict, log) -> None:
     from .figuras_modelado import figuras
 
     figuras(res, clases, cfg, log)
+    from .tablas import modelado_md
+
+    modelado_md(cfg, log)
 
 
 def modelado(client, cfg: dict, log) -> None:
