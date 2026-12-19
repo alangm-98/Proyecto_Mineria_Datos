@@ -1,0 +1,5 @@
+modelo,revisadas,fraudes_revisados,legitimas_revisadas,legitimas_revisadas_importe_alto,legitimas_revisadas_resto,pct_importe_alto_entre_legitimas_revisadas,pct_importe_alto_entre_todas_las_legitimas,corte_importe_alto_usd
+trivial (azar),643,26,617,170,447,0.2755267423014587,0.23835185391657684,125.0
+mayor importe,643,19,624,624,0,1.0,0.23835185391657684,125.0
+"boosting, orden por probabilidad",643,571,72,14,58,0.19444444444444445,0.23835185391657684,125.0
+"boosting, orden por pérdida esperada",643,343,300,298,2,0.9933333333333333,0.23835185391657684,125.0

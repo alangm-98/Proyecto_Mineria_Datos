@@ -65,6 +65,10 @@
         "media": 1.2163849362949066,
         "de": 0.5756754883744762
       },
+      "legitimas_importe_alto": {
+        "media": 0.27574840045379645,
+        "de": 0.03100502832729727
+      },
       "pr_auc": {
         "media": 0.03414243826635652,
         "de": 0.0030705282637111843
@@ -94,6 +98,10 @@
       "veces_azar": {
         "media": 0.8294913470312612,
         "de": 0.6673177714410581
+      },
+      "legitimas_importe_alto": {
+        "media": 1.0,
+        "de": 0.0
       },
       "pr_auc": {
         "media": 0.0415271279745562,
@@ -125,6 +133,10 @@
         "media": 25.985714513584764,
         "de": 2.8468437926805947
       },
+      "legitimas_importe_alto": {
+        "media": 0.143878585182933,
+        "de": 0.14873752263971837
+      },
       "pr_auc": {
         "media": 0.5609626164288195,
         "de": 0.1121059878992838
@@ -155,6 +167,10 @@
         "media": 15.37487671968302,
         "de": 3.4743531777085317
       },
+      "legitimas_importe_alto": {
+        "media": 0.9906976744186047,
+        "de": 0.02080063234883524
+      },
       "pr_auc": {
         "media": 0.5609626164288195,
         "de": 0.1121059878992838
@@ -181,5 +197,50 @@
       "supera_piso_y_regla": true,
       "alcanza_meta": true
     }
+  },
+  "friccion": {
+    "corte_importe_alto_usd": 125.0,
+    "por_modelo": [
+      {
+        "modelo": "trivial (azar)",
+        "revisadas": 643,
+        "fraudes_revisados": 26,
+        "legitimas_revisadas": 617,
+        "legitimas_revisadas_importe_alto": 170,
+        "legitimas_revisadas_resto": 447,
+        "pct_importe_alto_entre_legitimas_revisadas": 0.2755267423014587,
+        "pct_importe_alto_entre_todas_las_legitimas": 0.23835185391657684
+      },
+      {
+        "modelo": "mayor importe",
+        "revisadas": 643,
+        "fraudes_revisados": 19,
+        "legitimas_revisadas": 624,
+        "legitimas_revisadas_importe_alto": 624,
+        "legitimas_revisadas_resto": 0,
+        "pct_importe_alto_entre_legitimas_revisadas": 1.0,
+        "pct_importe_alto_entre_todas_las_legitimas": 0.23835185391657684
+      },
+      {
+        "modelo": "boosting, orden por probabilidad",
+        "revisadas": 643,
+        "fraudes_revisados": 571,
+        "legitimas_revisadas": 72,
+        "legitimas_revisadas_importe_alto": 14,
+        "legitimas_revisadas_resto": 58,
+        "pct_importe_alto_entre_legitimas_revisadas": 0.19444444444444445,
+        "pct_importe_alto_entre_todas_las_legitimas": 0.23835185391657684
+      },
+      {
+        "modelo": "boosting, orden por pérdida esperada",
+        "revisadas": 643,
+        "fraudes_revisados": 343,
+        "legitimas_revisadas": 300,
+        "legitimas_revisadas_importe_alto": 298,
+        "legitimas_revisadas_resto": 2,
+        "pct_importe_alto_entre_legitimas_revisadas": 0.9933333333333333,
+        "pct_importe_alto_entre_todas_las_legitimas": 0.23835185391657684
+      }
+    ]
   }
 }

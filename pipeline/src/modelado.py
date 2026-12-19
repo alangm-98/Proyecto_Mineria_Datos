@@ -38,7 +38,14 @@ from .config import RAIZ, tabla
 from .particion import bloques_validacion, separar
 
 OTROS = "otros"
-MEDIDAS_TRAMO = ("aciertos", "recall", "f1", "monto_cubierto", "veces_azar")
+MEDIDAS_TRAMO = (
+    "aciertos",
+    "recall",
+    "f1",
+    "monto_cubierto",
+    "veces_azar",
+    "legitimas_importe_alto",
+)
 
 
 # --------------------------------------------------------------- preparación
@@ -115,11 +122,17 @@ def probabilidades_por_etapa(
 
 
 # --------------------------------------------------------------- medidas
-def tramo_por_dia(df: pd.DataFrame, puntaje, tramo: float) -> pd.DataFrame:
+def tramo_por_dia(
+    df: pd.DataFrame, puntaje, tramo: float, corte_alto: float | None = None
+) -> pd.DataFrame:
     """Por día: compras, compras en el tramo, fraudes y monto defraudado, dentro y fuera del tramo.
 
     El tramo de cada día son las CEIL(tramo × compras del día) de mayor puntaje; los
     empates se rompen por TransactionID, como en la vista p2_tramo_diario.
+
+    Fricción: compras legítimas en el tramo (cada una es una llamada a un cliente honesto)
+    y, de ellas, las de importe mayor que `corte_alto`; también las legítimas de todo el
+    día, para comparar contra su proporción natural. Sin `corte_alto` no se separan.
     """
     d = pd.DataFrame(
         {
@@ -128,6 +141,11 @@ def tramo_por_dia(df: pd.DataFrame, puntaje, tramo: float) -> pd.DataFrame:
             "y": df["isFraud"].to_numpy(),
             "monto_fraude": (df["TransactionAmt"] * df["isFraud"]).to_numpy(),
             "puntaje": np.asarray(puntaje, dtype=float),
+            "alto": (
+                (df["TransactionAmt"] > corte_alto).to_numpy()
+                if corte_alto is not None
+                else np.zeros(len(df), dtype=bool)
+            ),
         }
     ).sort_values(["dia", "puntaje", "id"], ascending=[True, False, True])
     d["posicion"] = d.groupby("dia").cumcount()
@@ -135,6 +153,10 @@ def tramo_por_dia(df: pd.DataFrame, puntaje, tramo: float) -> pd.DataFrame:
     d["en_tramo"] = d["posicion"] < np.ceil(tramo * d["compras_dia"])
     d["y_tramo"] = d["y"] * d["en_tramo"]
     d["monto_tramo"] = d["monto_fraude"] * d["en_tramo"]
+    d["legitima"] = d["y"] == 0
+    d["legitima_alto"] = d["legitima"] & d["alto"]
+    d["legitima_tramo"] = d["legitima"] & d["en_tramo"]
+    d["legitima_alto_tramo"] = d["legitima_alto"] & d["en_tramo"]
     return (
         d.groupby("dia")
         .agg(
@@ -144,6 +166,10 @@ def tramo_por_dia(df: pd.DataFrame, puntaje, tramo: float) -> pd.DataFrame:
             fraudes_tramo=("y_tramo", "sum"),
             monto_fraude=("monto_fraude", "sum"),
             monto_tramo=("monto_tramo", "sum"),
+            legitimas=("legitima", "sum"),
+            legitimas_importe_alto=("legitima_alto", "sum"),
+            legitimas_tramo=("legitima_tramo", "sum"),
+            legitimas_importe_alto_tramo=("legitima_alto_tramo", "sum"),
         )
         .reset_index()
     )
@@ -159,6 +185,8 @@ def medidas_tramo(dias: pd.DataFrame) -> dict:
             "fraudes_tramo",
             "monto_fraude",
             "monto_tramo",
+            "legitimas_tramo",
+            "legitimas_importe_alto_tramo",
         ]
     ].sum()
     aciertos = s["fraudes_tramo"] / s["en_tramo"]
@@ -173,6 +201,12 @@ def medidas_tramo(dias: pd.DataFrame) -> dict:
         if s["monto_fraude"]
         else float("nan"),
         "veces_azar": float(aciertos / prevalencia) if prevalencia else float("nan"),
+        # de las compras legítimas revisadas, qué proporción es de importe alto
+        "legitimas_importe_alto": float(
+            s["legitimas_importe_alto_tramo"] / s["legitimas_tramo"]
+        )
+        if s["legitimas_tramo"]
+        else float("nan"),
     }
 
 
@@ -186,10 +220,10 @@ def _medidas_umbral_libre(y, prob) -> dict:
 
 
 def evaluar(
-    val: pd.DataFrame, cfg: dict, puntaje, prob=None
+    val: pd.DataFrame, cfg: dict, puntaje, prob=None, corte_alto: float | None = None
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Medidas por bloque de validación y la tabla diaria del tramo."""
-    dias = tramo_por_dia(val, puntaje, cfg["tramo_revisado"])
+    dias = tramo_por_dia(val, puntaje, cfg["tramo_revisado"], corte_alto)
     filas = []
     y, dia = val["isFraud"].to_numpy(), val["dia_relativo"].to_numpy()
     for i, (ini, fin) in enumerate(bloques_validacion(cfg), start=1):
@@ -216,12 +250,14 @@ def resumir(bloques: pd.DataFrame) -> dict:
     }
 
 
-def capacidad(val: pd.DataFrame, cfg: dict, puntajes: dict) -> pd.DataFrame:
+def capacidad(
+    val: pd.DataFrame, cfg: dict, puntajes: dict, corte_alto: float | None = None
+) -> pd.DataFrame:
     """Efecto de mover el umbral: medidas del tramo en toda la validación para cada capacidad."""
     filas = []
     for k in cfg["modelado"]["capacidades"]:
         for nombre, p in puntajes.items():
-            dias = tramo_por_dia(val, p, k)
+            dias = tramo_por_dia(val, p, k, corte_alto)
             filas.append(
                 {
                     "capacidad": k,
@@ -304,6 +340,9 @@ def modelar(df: pd.DataFrame, cfg: dict, log) -> dict:
         len(val)
     )  # desempate del trivial
     importe = val["TransactionAmt"].to_numpy()
+    # importe alto: arriba del tercer cuartil del entrenamiento (el mismo Q3 de las reglas)
+    corte_alto = float(np.quantile(ent["TransactionAmt"].to_numpy(dtype=float), 0.75))
+    log.info("  importe alto: más de %.2f USD (Q3 del entrenamiento)", corte_alto)
     puntajes = {
         "trivial (azar)": (azar, prob_trivial),
         "mayor importe": (
@@ -315,18 +354,21 @@ def modelar(df: pd.DataFrame, cfg: dict, log) -> dict:
     }
     comparacion, bloques, diarios = {}, [], []
     for nombre, (p, pr) in puntajes.items():
-        b, d = evaluar(val, cfg, p, pr)
+        b, d = evaluar(val, cfg, p, pr, corte_alto)
         comparacion[nombre] = resumir(b)
         bloques.append(b.assign(modelo=nombre))
         diarios.append(d.assign(modelo=nombre))
-    cap = capacidad(val, cfg, {n: p for n, (p, _) in puntajes.items()})
+    cap = capacidad(val, cfg, {n: p for n, (p, _) in puntajes.items()}, corte_alto)
+    diario = pd.concat(diarios, ignore_index=True)
     return {
         "elegidos": elegidos,
         "busqueda": pd.DataFrame(busqueda),
         "comparacion": comparacion,
         "bloques": pd.concat(bloques, ignore_index=True),
-        "diario": pd.concat(diarios, ignore_index=True),
+        "diario": diario,
         "capacidad": cap,
+        "corte_importe_alto": corte_alto,
+        "friccion": friccion(diario, corte_alto),
         "modelo": modelo,
         "preparacion": prep,
         "prevalencia": {
@@ -336,6 +378,46 @@ def modelar(df: pd.DataFrame, cfg: dict, log) -> dict:
         "filas": {"entrenamiento": len(ent), "validacion": len(val)},
         "columnas": len(prep.columnas),
     }
+
+
+def friccion(diario: pd.DataFrame, corte_alto: float) -> pd.DataFrame:
+    """Sobre quién recae la revisión en toda la validación, por modelo.
+
+    Compara la proporción de importe alto entre las legítimas revisadas con la proporción
+    de importe alto entre todas las legítimas: si es mayor, la fricción se concentra en
+    los clientes de compras altas.
+    """
+    t = diario.groupby("modelo", sort=False)[
+        [
+            "en_tramo",
+            "fraudes_tramo",
+            "legitimas_tramo",
+            "legitimas_importe_alto_tramo",
+            "legitimas",
+            "legitimas_importe_alto",
+        ]
+    ].sum()
+    return pd.DataFrame(
+        {
+            "modelo": t.index,
+            "revisadas": t["en_tramo"].to_numpy(),
+            "fraudes_revisados": t["fraudes_tramo"].to_numpy(),
+            "legitimas_revisadas": t["legitimas_tramo"].to_numpy(),
+            "legitimas_revisadas_importe_alto": t[
+                "legitimas_importe_alto_tramo"
+            ].to_numpy(),
+            "legitimas_revisadas_resto": (
+                t["legitimas_tramo"] - t["legitimas_importe_alto_tramo"]
+            ).to_numpy(),
+            "pct_importe_alto_entre_legitimas_revisadas": (
+                t["legitimas_importe_alto_tramo"] / t["legitimas_tramo"]
+            ).to_numpy(),
+            "pct_importe_alto_entre_todas_las_legitimas": (
+                t["legitimas_importe_alto"] / t["legitimas"]
+            ).to_numpy(),
+            "corte_importe_alto_usd": corte_alto,
+        }
+    )
 
 
 def tabla_comparacion(comparacion: dict) -> pd.DataFrame:
@@ -385,6 +467,12 @@ def metricas_json(res: dict, cfg: dict, clases: pd.DataFrame) -> dict:
                 > max(mt["aciertos_sobre_azar_piso"], regla),
                 "alcanza_meta": aciertos >= mt["aciertos_sobre_azar_meta"],
             },
+        },
+        "friccion": {
+            "corte_importe_alto_usd": res["corte_importe_alto"],
+            "por_modelo": res["friccion"]
+            .drop(columns="corte_importe_alto_usd")
+            .to_dict(orient="records"),
         },
     }
 
@@ -451,7 +539,8 @@ def guardar(res: dict, clases: pd.DataFrame, cfg: dict, log) -> None:
     res["diario"].to_csv(carpeta / "tramo_diario.csv", index=False)
     res["capacidad"].to_csv(carpeta / "capacidad.csv", index=False)
     clases.to_csv(carpeta / "clases.csv", index=False)
-    log.info("  -> %s (7 archivos)", cfg["modelado"]["salidas"])
+    res["friccion"].to_csv(carpeta / "friccion.csv", index=False)
+    log.info("  -> %s (8 archivos)", cfg["modelado"]["salidas"])
     from .figuras_modelado import figuras
 
     figuras(res, clases, cfg, log)
@@ -475,5 +564,16 @@ def modelado(client, cfg: dict, log) -> None:
             med["veces_azar"]["media"],
             med["veces_azar"]["de"],
             med["pr_auc"]["media"],
+        )
+    for _, f in res["friccion"].iterrows():
+        log.info(
+            "  %-38s revisadas %s: legítimas %s (importe alto %s, resto %s); importe alto: %.1f %% de las legítimas revisadas frente a %.1f %% de todas",
+            f["modelo"],
+            f"{f['revisadas']:,}",
+            f"{f['legitimas_revisadas']:,}",
+            f"{f['legitimas_revisadas_importe_alto']:,}",
+            f"{f['legitimas_revisadas_resto']:,}",
+            100 * f["pct_importe_alto_entre_legitimas_revisadas"],
+            100 * f["pct_importe_alto_entre_todas_las_legitimas"],
         )
     guardar(res, clases, cfg, log)
