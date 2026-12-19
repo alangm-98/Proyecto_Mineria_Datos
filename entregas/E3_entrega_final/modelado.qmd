@@ -1,0 +1,273 @@
+---
+title: "1. Modelado"
+subtitle: "Reglas de asociación y clasificación del fraude (resultados del checkpoint)"
+date: last-modified
+lightbox: true
+---
+
+<style>
+  /* Tablas con texto largo en la primera columna (anula la regla global) */
+  body main table td:first-child { white-space: normal; }
+</style>
+
+Esta página reúne los dos métodos de minería de E3 sobre el dataset preparado en E2: reglas de
+asociación, para saber qué combinaciones de atributos concentran el fraude (P1), y un clasificador,
+para ordenar el tramo diario de revisión por pérdida esperada (P1 y P2). Todas las tablas y figuras
+las genera el [pipeline](https://github.com/alangm-98/Proyecto_Mineria_Datos/tree/main/pipeline)
+(pasos `reglas` y `modelado`); el texto es la interpretación que le dimos como equipo.
+
+::: {.callout-tip appearance="minimal"}
+**Resumen:** de 28,049 reglas quedan 49 útiles; las 10 de mayor lift multiplican entre 5.5 y 8.8
+veces la tasa de fraude y se sostienen en el mes siguiente. El clasificador, ordenando por pérdida
+esperada, cubre 35.1 % ± 6.3 del monto defraudado con la misma capacidad de revisión, frente a
+8.4 % de la regla «mayor importe». Es un resultado preliminar: se midió en validación y
+probablemente es optimista.
+:::
+
+## Reglas de asociación
+
+### Transacción e ítem
+
+Una **transacción** es una compra del entrenamiento (días 1 a 120) y un **ítem** es un par
+atributo=valor de esa compra. Los atributos salen del esquema estrella de E1: producto, tipo de
+tarjeta, dispositivo (incluido «sin identidad») y correo gratuito, más el importe en cinco tramos,
+la franja horaria y el propio fraude. Esta definición responde a P1: qué combinación de atributos
+de la compra y del dispositivo separa una operación fraudulenta de una legítima.
+
+**Las reglas se minan solo con la partición de entrenamiento.** Los cortes del importe también se
+calculan ahí. La validación (días 121 a 150) solo se usa después, para medir si las reglas elegidas
+se sostienen en un periodo que no se vio (@tbl-reglas-datos).
+
+{{< include _tablas/reglas_datos.md >}}
+
+Cómo se discretizó:
+
+- **Importe:** los cortes de la limpieza de E2 (Q1 y Q3 de ln(importe) en entrenamiento y la regla
+  del IQR). Quedan cinco tramos: atípico bajo (menos de 8.65 USD), bajo, medio, alto (de 125.00 a
+  620.63 USD) y atípico alto. El paso comprueba que reproduce exactamente los atípicos de
+  `analitico_limpio`.
+- **Hora:** cuatro franjas nombradas por sus horas. La referencia de la hora de la fuente no se
+  publica y probablemente no es la local: la franja de 6 a 11 h tiene solo el 4 % de las compras
+  (16,585 de 414,542). Por eso se describe como la franja de menor actividad, no como «la mañana».
+
+::: {.callout-note appearance="minimal" title="Qué limita esta estructura"}
+No hay una canasta natural: cada compra tiene exactamente un valor por atributo, así que las reglas
+son combinaciones de atributos y no de productos comprados juntos. Además, el código de producto
+(C, H, W…) no tiene descripción pública. Las reglas con dispositivo, tarjeta e importe son las que
+se pueden trasladar a otra operación.
+:::
+
+### Sensibilidad y umbral elegido
+
+FP-Growth se corrió con cuatro soportes y tres confianzas mínimos (@tbl-reglas-sensibilidad).
+
+{{< include _tablas/reglas_sensibilidad.md >}}
+
+Se eligió **soporte 0.05 % y confianza 7 %**:
+
+- **Confianza 7 %:** es el redondeo de 2 × 3.52 %, la tasa de fraude del entrenamiento. Una regla
+  así, usada para llenar la cola, ya cumpliría la meta provisional de E2 de acertar 2 veces más que
+  el azar. Al redondear, una regla con confianza entre 7.00 % y 7.04 % pasaría sin llegar
+  exactamente a 2 veces; no ocurre en ninguna de las principales, cuyo lift va de 5.45 a 8.81.
+- **Soporte 0.05 %:** al menos unas 207 compras fraudulentas de entrenamiento por regla. Las
+  combinaciones más estrictas dejan entre 4 y 31 reglas útiles, pocas para elegir 10 con holgura.
+
+### Filtros y orden por lift
+
+Con la combinación elegida salen 28,049 reglas, y tres filtros dejan 49:
+
+1. **Triviales:** las que no concluyen «fraude=sí». Describen la estructura de los datos (por
+   ejemplo, que el producto W nunca trae identidad) o el 96.5 % de compras legítimas.
+2. **Antecedente pequeño:** menos de 1,000 compras de entrenamiento, el mismo piso que E2 usó para
+   los segmentos de P1. Quita 13 (de 340 a 327).
+3. **Redundantes:** se descarta una regla si su confianza no supera en al menos 10 % la de cada
+   regla con un antecedente más corto contenido en el suyo. Quita 278 (de 327 a 49).
+
+![Las 49 reglas útiles y las 278 redundantes descartadas; las 10 de mayor lift, numeradas](img/modelado/r01_reglas_dispersion.png){#fig-reglas}
+
+La @fig-reglas muestra que el filtro de redundancia no solo quita reglas de confianza baja: también
+descarta reglas largas que no mejoran a sus versiones más cortas. La @tbl-reglas-principales ordena
+las útiles por lift.
+
+{{< include _tablas/reglas_principales.md >}}
+
+Lectura de la tabla:
+
+- **Las 10 se sostienen en validación:** ninguna pierde más de la mitad de su lift. La que más cae
+  es la 5, de 6.81 a 4.28.
+- **Las validaciones pequeñas son ruidosas.** Las reglas 1, 2 y 4 tienen menos de 140 compras en
+  validación; por eso la 2 sube de 8.06 a 13.38.
+- **La regla 7 es la más sólida:** 7,201 compras en entrenamiento y 1,460 en validación. Además,
+  coincide con el mejor segmento que E2 encontró en el DataMart de P1 por otro camino (C, crédito y
+  móvil, 20.70 % de fraude en todo el periodo).
+- **La hipótesis de las pruebas de tarjeta que dejó abierta E2.** «importe=atípico bajo» aparece en
+  la lista filtrada como regla de un solo ítem: 3,347 compras, 7.71 % de fraude y lift 2.19. Eso
+  respalda la asociación, pero no el mecanismo: las reglas no dicen que sean pruebas de tarjeta. No
+  entra al top 10 porque las combinaciones tienen más lift.
+
+### Ficha de 3 reglas
+
+Se eligieron por su utilidad para el negocio, no solo por su lift (@tbl-reglas-ficha): las dos
+primeras son las más estables con atributos trasladables y la tercera muestra un límite que conviene
+tener presente.
+
+| Regla | Lectura de negocio | A quién le sirve | Acción |
+| :--- | :--- | :--- | :--- |
+| **7.** Móvil · producto C · crédito → fraude (21.3 %, lift 6.05; 17.3 % en validación) | Una de cada cinco compras con esa combinación es fraude, seis veces lo normal, y la proporción se mantiene el mes siguiente | Revisión manual y Prevención de Fraude | Dar prioridad en la cola a esa combinación |
+| **6.** Importe alto (125 a 620.63 USD) · producto H → fraude (22.0 %, lift 6.23; 18.0 % en validación) | El fraude se concentra donde hay más dinero en juego en esa categoría | Prevención de Fraude | Revisar primero esas compras, porque cada acierto evita una pérdida mayor |
+| **Importe atípico bajo** (menos de 8.65 USD) → fraude (7.71 %, lift 2.19) | El fraude es el doble de lo normal, pero cada caso representa poco dinero | Revisión manual y Experiencia de Usuario | No dedicar llamadas a estas compras por sí solas: cuesta la misma llamada que una grande y molesta al cliente por poco monto |
+
+: Ficha de las 3 reglas elegidas {#tbl-reglas-ficha tbl-colwidths="[30,28,18,24]"}
+
+Frases accionables:
+
+- **Regla 7:** para el equipo de revisión, esto significa que una compra móvil con crédito en la
+  categoría C tiene seis veces más probabilidad de ser fraude; recomendamos subirla en la cola de
+  revisión y lo monitorearíamos con la tasa de fraude mensual de esa combinación entre lo revisado.
+- **Regla 6:** para Prevención de Fraude, esto significa que en la categoría H el fraude se
+  concentra en importes de 125 a 620.63 USD; recomendamos priorizar esas compras y lo
+  monitorearíamos con la proporción del monto defraudado que cae en esa combinación.
+- **Importe atípico bajo:** para Experiencia de Usuario y revisión, esto significa que más fraude
+  no implica más pérdida; recomendamos no llenar la cola con compras pequeñas y lo monitorearíamos
+  con el monto recuperado por llamada.
+
+En la sesión con el stakeholder se pidió conocer qué parte del **monto** defraudado cae en cada
+combinación, no solo qué parte de las compras. Las reglas todavía no lo reportan
+([stakeholder](stakeholder.qmd)).
+
+## Clasificación
+
+::: {.callout-warning appearance="minimal" title="Resultado preliminar del checkpoint"}
+Esta sección compara **un** clasificador con las líneas base, **solo en validación**. La partición
+de prueba no se ha usado. Para la entrega final faltan la segunda familia de modelos, la
+evaluación única en prueba (matriz de confusión y curva PR), la importancia de variables y la
+ficha del modelo.
+:::
+
+### Variable objetivo y clases
+
+La variable objetivo es `isFraud`, la marca de contracargo de la fuente. Es el mismo concepto que la
+métrica de contracargos de Banxico y no se discretiza. Responde a P1 (qué compras separan el
+fraude) y, ponderada por el importe, a P2 (qué parte del monto cubre el tramo revisado).
+
+![Tasa de fraude por partición](img/modelado/m01_clases.png){#fig-clases width="70%"}
+
+Las clases están desbalanceadas por igual en las tres particiones, entre 3.4 % y 3.5 % de fraude
+(@fig-clases y @tbl-modelado-particion). Por eso no se usa la exactitud: predecir siempre «legítima»
+acertaría más del 96 %.
+
+{{< include _tablas/modelado_particion.md >}}
+
+### Partición y por qué no hay fuga
+
+La partición es temporal y es la de E2: se entrena con los días 1 a 120, se elige con los días 121 a
+150 y la prueba (151 a 182) queda guardada. La variabilidad se mide en **5 bloques contiguos de 6
+días** de la validación (media ± desviación estándar).
+
+No hay pliegues dentro del entrenamiento, porque la reducción de E2 eligió columnas usando la
+etiqueta de los días 1 a 120: un pliegue ahí evaluaría con información que ya influyó en el modelo.
+
+Qué evita la fuga:
+
+- **Solo el entrenamiento ajusta:** las categorías que se conservan, el corte de importe alto y el
+  modelo. Las pruebas del pipeline comprueban que alterar o agregar filas de validación no cambia
+  nada de lo ajustado.
+- **La prueba no se descarga:** el paso solo trae entrenamiento y validación, y rechaza la prueba si
+  la recibe.
+- **Columnas excluidas:** las llaves y el tiempo; `posible_duplicado`, porque se marcó mirando toda
+  la tabla, incluidos días futuros; `importe_atipico`, redundante con `log_importe`; y `card1`, un
+  código cuyo uso con la etiqueta tiene riesgo de fuga (H6). Quedan 262 columnas.
+
+::: {.callout-important appearance="minimal" title="Por qué el resultado probablemente es optimista"}
+La fuente marca como fraude también las compras posteriores de la misma cuenta, correo o
+dirección. Columnas como `card2`, `card3`, `card5`, `addr1`, `addr2` y `D1` pueden, juntas,
+reconocer la cuenta. En la operación real eso no estaría disponible a tiempo: el contracargo llega
+semanas después. Hay señales de este efecto: con el orden por probabilidad, la precisión baja de
+99.3 % en los días 121 a 126 a 80.5 % en los días 145 a 150, y la PR-AUC de 0.71 a 0.42. Para la
+entrega final se medirá dejando una brecha entre entrenamiento y validación.
+:::
+
+### Modelos y búsqueda
+
+- **Líneas base:** un clasificador trivial que predice a todas la tasa de entrenamiento (como no
+  ordena, su tramo queda al azar) y la regla «mayor importe» de E1 y E2.
+- **Modelo:** boosting de árboles (`HistGradientBoostingClassifier`). Acepta el dato faltante como
+  información, en línea con la decisión de E2 de no imputar (H2), y usa las categóricas sin
+  codificarlas. **No usa pesos de clase**, porque distorsionarían la probabilidad, y la pérdida
+  esperada (probabilidad × importe) la necesita.
+
+{{< include _tablas/modelado_busqueda.md >}}
+
+Las 8 combinaciones dan entre 33.63 % y 35.14 % de monto cubierto, con desviaciones de 5.28 a 7.36
+puntos (@tbl-modelado-busqueda). La elección es **entre modelos equivalentes**: las diferencias son
+menores que la variación entre bloques. Elegir y reportar en la misma validación es optimista; la
+cifra definitiva será la de prueba.
+
+### Métrica principal y umbral
+
+**El costo del error decide la métrica.** Un fraude que no se revisa cuesta su importe. Una
+legítima que se revisa ocupa un lugar de una cola de capacidad fija y cuesta una llamada al cliente.
+Como la capacidad no crece, la métrica principal es el **monto cubierto** por el tramo revisado. La
+secundaria son los **aciertos**, expresados en veces la tasa de fraude para que no dependan de la
+prevalencia.
+
+El **umbral lo fija la capacidad**: cada día se revisa el 0.75 % de las compras (300 de 40,000 en
+el caso). Se miden dos órdenes de ese tramo: por probabilidad y por pérdida esperada.
+
+{{< include _tablas/modelado_comparacion.md >}}
+
+![Monto cubierto y aciertos del tramo diario en validación](img/modelado/m02_tramo_validacion.png){#fig-tramo}
+
+Lectura de @tbl-modelado-comparacion y @fig-tramo:
+
+- **El orden por pérdida esperada es el elegido,** porque el objetivo de E0 es el monto: cubre
+  35.14 % ± 6.26 del monto defraudado, contra 8.37 % de «mayor importe» y 0.93 % del azar. En ese
+  mismo tramo acierta 15.37 veces la tasa de fraude.
+- **El orden por probabilidad acierta más** (25.99 veces la tasa), pero cubre solo 13.48 % del monto,
+  porque llena la cola con fraudes de importe bajo. Las dos medidas de E0 se leen sobre el mismo
+  tramo, así que el resultado del modelo elegido es **35.1 % del monto con 15.4 veces la tasa**.
+- **«Mayor importe» acierta menos que el azar** (0.83 veces), como E2 ya había visto en todo el
+  periodo (0.85).
+
+{{< include _tablas/modelado_capacidad.md >}}
+
+![Monto cubierto según la capacidad de revisión](img/modelado/m03_capacidad.png){#fig-capacidad}
+
+**Mover el umbral** es cambiar la capacidad (@tbl-modelado-capacidad y @fig-capacidad). Con la
+mitad de las revisiones (0.5 %) el orden por pérdida esperada cubre 30.4 % del monto, y con 0.25 %
+todavía 22.6 %, más que «mayor importe» con 1.5 % (18.0 %). En la operación, el umbral sería una
+puntuación fija calibrada con días anteriores, no el corte del día; esa versión aún no se mide.
+
+### Fricción: a quién llegan las revisiones
+
+A partir de la sesión con el stakeholder se agregó esta medida. Aquí, **«importe alto» significa
+más de 125.00 USD** (el Q3 del entrenamiento) e incluye los atípicos altos. Es distinto del tramo
+«alto» de las reglas, que va de 125.00 a 620.63 USD.
+
+{{< include _tablas/modelado_friccion.md >}}
+
+![A quién llegan las revisiones con cada orden](img/modelado/m04_friccion.png){#fig-friccion}
+
+Lectura de @tbl-modelado-friccion y @fig-friccion:
+
+- **Con la misma capacidad, el orden propuesto molesta a menos clientes honestos:** 300 de 643
+  revisadas son legítimas, contra 624 con «mayor importe» y 617 al azar. Frente a «mayor importe»,
+  revisa menos de la mitad de legítimas y encuentra 18 veces más fraude (343 contra 19).
+- **La fricción se concentra en compras altas:** 298 de esas 300 legítimas superan los 125 USD,
+  cuando entre todas las legítimas solo el 23.8 % lo hace. Es consecuencia del criterio, no un
+  error: la pérdida esperada multiplica por el importe, así que entre las legítimas solo llegan al
+  tramo las de importe alto.
+
+**Frase accionable del modelo:** para Prevención de Fraude y el equipo de revisión, esto significa
+que, con las mismas 300 revisiones diarias, la cola podría contener cerca de un tercio del monto
+defraudado en lugar de menos de un décimo; recomendamos validar el resultado con la brecha del
+contracargo antes de cambiar la operación y lo monitorearíamos con el monto defraudado cubierto por
+la revisión y las llamadas a clientes legítimos de importe alto.
+
+### Qué falta para la entrega final
+
+- Medir el modelo con una brecha que simule el rezago del contracargo y reportar su rango.
+- Una segunda familia de modelos (regresión logística), con la misma partición.
+- El umbral fijo calibrado con días anteriores, medido día por día.
+- Elegir el modelo final y evaluarlo **una sola vez** en prueba: matriz de confusión, curva PR,
+  importancia de variables y ficha del modelo.
