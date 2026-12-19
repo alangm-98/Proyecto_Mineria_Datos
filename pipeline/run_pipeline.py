@@ -23,6 +23,7 @@ from src.config import cargar_config
 from src.datamart import datamart
 from src.ingesta import ingesta
 from src.limpieza import limpieza
+from src.modelado import modelado
 from src.muestreo import muestreo
 from src.reduccion import reduccion
 from src.registro import iniciar_registro
@@ -53,6 +54,7 @@ IMPLEMENTADOS: dict = {  # nombre del paso -> función(client, cfg, log)
     "carga": carga,
     "datamart": datamart,
     "reglas": reglas,
+    "modelado": modelado,
 }
 
 
